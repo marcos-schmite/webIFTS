@@ -31,11 +31,12 @@ const COLUMNAS = [
   },
 ];
 
-const estiloEnlace = { color: 'inherit', display: 'inline-block', py: 0.35, fontSize: '0.92rem', textDecorationColor: 'rgba(255,255,255,0.6)' };
+// En el celular los enlaces tienen más alto para que se puedan tocar cómodos.
+const estiloEnlace = { color: 'inherit', display: 'inline-block', py: { xs: 0.9, md: 0.35 }, fontSize: '0.92rem', textDecorationColor: 'rgba(255,255,255,0.6)' };
 
 function FilaContacto({ icono: Icono, href, externo, children }) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
+    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: { xs: 2, md: 1 } }}>
       <Icono fontSize="small" sx={{ mt: '2px', flexShrink: 0 }} aria-hidden />
       <Link
         href={href}

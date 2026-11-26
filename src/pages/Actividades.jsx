@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Card, CardActionArea, CardContent, Chip, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import NombreCarrera from '../components/NombreCarrera.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import Seccion from '../components/Seccion.jsx';
 import VisorFotos from '../components/VisorFotos.jsx';
@@ -83,11 +84,15 @@ export default function Actividades() {
           value={filtro}
           onChange={(_, valor) => valor && setFiltro(valor)}
           aria-label="Filtrar por carrera"
-          sx={{ mb: 3, flexWrap: 'wrap' }}
+          sx={{ mb: 3, width: { xs: '100%', sm: 'auto' }, '& .MuiToggleButton-root': { flex: { xs: 1, sm: 'initial' } } }}
         >
           <ToggleButton value="todas">Todas</ToggleButton>
-          <ToggleButton value="sistemas">{CARRERAS.sistemas.nombreCorto}</ToggleButton>
-          <ToggleButton value="higiene">{CARRERAS.higiene.nombreCorto}</ToggleButton>
+          <ToggleButton value="sistemas">
+            <NombreCarrera carrera={CARRERAS.sistemas} />
+          </ToggleButton>
+          <ToggleButton value="higiene">
+            <NombreCarrera carrera={CARRERAS.higiene} />
+          </ToggleButton>
         </ToggleButtonGroup>
 
         <Box component="ul" sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, m: 0, p: 0 }}>

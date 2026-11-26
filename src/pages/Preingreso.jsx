@@ -87,12 +87,25 @@ function PasoIngreso({ etapa, numero, hoy }) {
   const estado = ESTADOS[estadoDeEtapa(etapa, hoy)];
 
   return (
-    <Paper component="li" variant="outlined" sx={{ p: { xs: 2.5, md: 3 }, display: 'flex', gap: 2, backgroundImage: 'none' }}>
+    <Paper
+      component="li"
+      variant="outlined"
+      sx={{
+        p: { xs: 2, sm: 2.5, md: 3 },
+        display: 'grid',
+        gridTemplateColumns: 'auto minmax(0, 1fr)',
+        columnGap: { xs: 1.5, sm: 2 },
+        rowGap: 1,
+        alignItems: 'center',
+        backgroundImage: 'none',
+      }}
+    >
       <Box
         aria-hidden
         sx={{
-          width: 40,
-          height: 40,
+          width: { xs: 34, sm: 40 },
+          height: { xs: 34, sm: 40 },
+          alignSelf: 'start',
           flexShrink: 0,
           display: 'grid',
           placeItems: 'center',
@@ -105,18 +118,19 @@ function PasoIngreso({ etapa, numero, hoy }) {
       >
         {numero}
       </Box>
-      <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 0.5 }}>
-          <Typography variant="h3" component="h3">
-            {etapa.titulo}
-          </Typography>
-          {etapa.nota && <Chip size="small" label={etapa.nota} variant="outlined" color="secondary" />}
-          {estado && <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} sx={{ ml: { sm: 'auto' } }} />}
-        </Box>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, minWidth: 0 }}>
+        <Typography variant="h3" component="h3">
+          {etapa.titulo}
+        </Typography>
+        {etapa.nota && <Chip size="small" label={etapa.nota} variant="outlined" color="secondary" />}
+        {estado && <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} sx={{ ml: { sm: 'auto' } }} />}
+      </Box>
+      {/* En el celular el texto usa todo el ancho de la tarjeta, debajo del número. */}
+      <Box sx={{ gridColumn: { xs: '1 / -1', sm: '2' }, minWidth: 0 }}>
         <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.75 }}>
           {textoFechas(etapa)}
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65, maxWidth: '80ch' }}>
           {etapa.detalle}
         </Typography>
       </Box>
@@ -147,12 +161,12 @@ export default function Preingreso() {
 
       <Seccion>
         {preinscripcionAbierta && (
-          <Alert severity="success" sx={{ mb: 4, maxWidth: 820 }}>
+          <Alert severity="success" sx={{ mb: 4 }}>
             La preinscripción {CICLO_INGRESO} está abierta hasta el {formatearFecha(preinscripcion.hasta)}.
           </Alert>
         )}
         {cicloTerminado && (
-          <Alert severity="info" sx={{ mb: 4, maxWidth: 820 }}>
+          <Alert severity="info" sx={{ mb: 4 }}>
             Las etapas del ingreso {CICLO_INGRESO} ya finalizaron. Para consultas, escribí a{' '}
             <Link href={`mailto:${CONTACTO.emailInscripciones}`}>{CONTACTO.emailInscripciones}</Link>.
           </Alert>
@@ -186,12 +200,12 @@ export default function Preingreso() {
           titulo={`Tu camino para ingresar en ${CICLO_INGRESO}`}
           descripcion="Cinco pasos, con las fechas importantes."
         />
-        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2, maxWidth: 860 }}>
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2 }}>
           {ETAPAS_INGRESO.map((etapa, i) => (
             <PasoIngreso key={etapa.id} etapa={etapa} numero={i + 1} hoy={hoy} />
           ))}
         </Box>
-        <Box sx={{ display: 'grid', gap: 1.5, mt: 3, maxWidth: 860 }}>
+        <Box sx={{ display: 'grid', gap: 1.5, mt: 3 }}>
           <Alert severity="warning">
             <strong>El curso es optativo, pero el examen es obligatorio y presencial.</strong> Aprovechá el curso para llegar mejor preparado.
           </Alert>
@@ -206,7 +220,7 @@ export default function Preingreso() {
 
       <Seccion>
         <EncabezadoSeccion antetitulo="SIU Guaraní" titulo="¿Cómo hago la preinscripción?" />
-        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 960 }}>
+        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           <Paper variant="outlined" sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 1.5, backgroundImage: 'none' }}>
             <Typography variant="h3">Si es tu primera vez</Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
@@ -226,7 +240,7 @@ export default function Preingreso() {
             </Button>
           </Paper>
         </Box>
-        <Box sx={{ mt: 2.5, maxWidth: 960 }}>
+        <Box sx={{ mt: 2.5 }}>
           <ListaSimple
             items={[
               'Solo podés preinscribirte en una carrera.',
@@ -239,7 +253,7 @@ export default function Preingreso() {
 
       <Seccion alterna>
         <EncabezadoSeccion antetitulo="Requisitos" titulo="Documentación que vas a necesitar" />
-        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 960 }}>
+        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           <Paper variant="outlined" sx={{ p: 3, backgroundImage: 'none' }}>
             <Typography variant="h3" sx={{ mb: 1.5 }}>
               Para la preinscripción en el SIU Guaraní
@@ -273,7 +287,7 @@ export default function Preingreso() {
 
       <Seccion>
         <EncabezadoSeccion antetitulo="Dudas" titulo="Preguntas frecuentes" />
-        <Box sx={{ maxWidth: 860 }}>
+        <Box>
           {PREGUNTAS.map(({ pregunta, respuesta }) => (
             <Accordion key={pregunta} variant="outlined" sx={{ '&:not(:last-of-type)': { borderBottom: 0 } }}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
@@ -289,7 +303,7 @@ export default function Preingreso() {
 
       <Seccion alterna>
         <EncabezadoSeccion antetitulo="De un vistazo" titulo={`Guía visual del ingreso ${CICLO_INGRESO}`} />
-        <Box component="figure" sx={{ m: 0, maxWidth: 1000 }}>
+        <Box component="figure" sx={{ m: 0 }}>
           <Box
             component="img"
             src={ARCHIVOS.guiaIngreso}
@@ -316,7 +330,7 @@ export default function Preingreso() {
 
       <Seccion alterna>
         <EncabezadoSeccion antetitulo="Consultas" titulo="¿Necesitás ayuda?" />
-        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 860 }}>
+        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           {[
             { titulo: 'Sobre el proceso, el SIU y el aula virtual', email: CONTACTO.emailPreingreso },
             { titulo: 'Consultas al IFTS 19', email: CONTACTO.emailInscripciones },

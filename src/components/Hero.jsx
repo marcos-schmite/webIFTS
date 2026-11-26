@@ -48,7 +48,9 @@ const ACCESOS = [
   { etiqueta: 'Aula Virtual', icono: ComputerOutlinedIcon, href: ENLACES.aulaVirtual },
 ];
 
-function TextoTipeado({ texto, velocidad, activo }) {
+// reservas: todos los textos que pueden aparecer en este lugar. Se dibujan invisibles
+// y superpuestos, así el espacio es el del más largo y la página no salta al cambiar de pestaña.
+function TextoTipeado({ texto, reservas, velocidad, activo }) {
   const [visibles, setVisibles] = useState(() => (prefiereMenosMovimiento() ? texto.length : 0));
 
   // Empieza a escribir recién cuando la sección aparece en pantalla.
@@ -58,12 +60,13 @@ function TextoTipeado({ texto, velocidad, activo }) {
     return () => clearTimeout(temporizador);
   }, [activo, visibles, texto, velocidad]);
 
-  // El texto completo e invisible reserva el espacio para que la página no salte.
   return (
     <Box component="span" sx={{ display: 'grid' }}>
-      <Box component="span" sx={{ gridArea: '1 / 1', visibility: 'hidden' }} aria-hidden>
-        {texto}
-      </Box>
+      {reservas.map((reserva) => (
+        <Box component="span" key={reserva} sx={{ gridArea: '1 / 1', visibility: 'hidden' }} aria-hidden>
+          {reserva}
+        </Box>
+      ))}
       <Box component="span" sx={{ gridArea: '1 / 1' }} aria-hidden>
         {texto.slice(0, visibles)}
       </Box>
@@ -198,15 +201,15 @@ export default function Hero() {
               ))}
             </Tabs>
 
-            <Typography variant="h1" component="h2" sx={{ minHeight: { sm: '2.2em' } }}>
-              <TextoTipeado key={carrera.titulo} texto={carrera.titulo} velocidad={38} activo={visto} />
+            <Typography variant="h1" component="h2">
+              <TextoTipeado key={carrera.titulo} texto={carrera.titulo} reservas={CARRERAS_HERO.map((c) => c.titulo)} velocidad={38} activo={visto} />
             </Typography>
 
             <Typography component="div" sx={{ mt: 2, mb: 3.5, maxWidth: 620, color: 'text.secondary', fontSize: { xs: '1.05rem', md: '1.15rem' }, lineHeight: 1.6 }}>
-              <TextoTipeado key={carrera.descripcion} texto={carrera.descripcion} velocidad={10} activo={visto} />
+              <TextoTipeado key={carrera.descripcion} texto={carrera.descripcion} reservas={CARRERAS_HERO.map((c) => c.descripcion)} velocidad={10} activo={visto} />
             </Typography>
 
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, '& > *': { width: { xs: '100%', sm: 'auto' } } }}>
               <Button variant="contained" size="large" component={LinkRouter} to={carrera.ruta} endIcon={<ArrowForwardIcon />}>
                 Conocé la carrera
               </Button>

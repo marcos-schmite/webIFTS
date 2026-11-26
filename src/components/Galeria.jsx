@@ -93,7 +93,7 @@ export default function Galeria() {
           </IconButton>
         </Box>
 
-        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 0.5, mt: 1 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
           {GALERIA.map((item, i) => (
             <Box
               key={item.archivo}
@@ -102,7 +102,7 @@ export default function Galeria() {
               aria-label={`Ver foto ${i + 1} de ${GALERIA.length}`}
               aria-current={i === indice}
               onClick={() => mover({ a: i })}
-              sx={{ width: 24, height: 24, p: 0, border: 0, background: 'none', cursor: 'pointer', display: 'grid', placeItems: 'center' }}
+              sx={{ width: 32, height: 32, p: 0, border: 0, background: 'none', cursor: 'pointer', display: 'grid', placeItems: 'center' }}
             >
               <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: i === indice ? 'primary.main' : 'divider' }} />
             </Box>
@@ -111,7 +111,7 @@ export default function Galeria() {
       </Box>
 
       <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-        <Button variant="outlined" size="large" component={LinkRouter} to={RUTAS.actividades} endIcon={<ArrowForwardIcon />}>
+        <Button variant="outlined" size="large" component={LinkRouter} to={RUTAS.actividades} endIcon={<ArrowForwardIcon />} sx={{ width: { xs: '100%', sm: 'auto' } }}>
           Ver fotos de las actividades de los estudiantes
         </Button>
       </Box>

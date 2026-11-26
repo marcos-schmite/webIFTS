@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Avatar, Box, Chip, InputAdornment, Paper, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import { useSearchParams } from 'react-router-dom';
+import NombreCarrera from '../components/NombreCarrera.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import VideoYoutube from '../components/VideoYoutube.jsx';
@@ -125,11 +126,15 @@ export default function Docentes() {
             value={carrera}
             onChange={(_, valor) => valor && actualizar('carrera', valor, 'todas')}
             aria-label="Filtrar por carrera"
-            sx={{ flexWrap: 'wrap' }}
+            sx={{ width: { xs: '100%', sm: 'auto' }, '& .MuiToggleButton-root': { flex: { xs: 1, sm: 'initial' } } }}
           >
             <ToggleButton value="todas">Todas</ToggleButton>
-            <ToggleButton value="sistemas">{CARRERAS.sistemas.nombreCorto}</ToggleButton>
-            <ToggleButton value="higiene">{CARRERAS.higiene.nombreCorto}</ToggleButton>
+            <ToggleButton value="sistemas">
+              <NombreCarrera carrera={CARRERAS.sistemas} />
+            </ToggleButton>
+            <ToggleButton value="higiene">
+              <NombreCarrera carrera={CARRERAS.higiene} />
+            </ToggleButton>
           </ToggleButtonGroup>
         </Box>
 
@@ -149,7 +154,7 @@ export default function Docentes() {
       </Seccion>
 
       <Seccion>
-        <Box sx={{ maxWidth: 720 }}>
+        <Box sx={{ maxWidth: 720, mx: 'auto' }}>
           <VideoYoutube {...VIDEOS.amet} />
         </Box>
       </Seccion>

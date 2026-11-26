@@ -27,7 +27,7 @@ function TarjetaNovedad({ to, color, icono: Icono, antetitulo, titulo, texto }) 
   return (
     <Card elevation={0} sx={{ bgcolor: color, color: '#ffffff', backgroundImage: 'none' }}>
       <CardActionArea component={LinkRouter} to={to} sx={{ height: '100%', p: { xs: 2.5, md: 3.5 }, display: 'flex', alignItems: 'center', gap: 2 }}>
-        <Icono sx={{ fontSize: 40, flexShrink: 0, opacity: 0.9 }} aria-hidden />
+        <Icono sx={{ fontSize: { xs: 30, md: 40 }, flexShrink: 0, opacity: 0.9 }} aria-hidden />
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
           <Typography variant="overline" component="p" sx={{ opacity: 0.85, lineHeight: 1.5 }}>
             {antetitulo}
@@ -135,7 +135,7 @@ function ComoIngresar() {
   return (
     <Seccion alterna>
       <EncabezadoSeccion antetitulo={`Ingreso ${CICLO_INGRESO}`} titulo="¿Cómo ingresar?" descripcion="El requisito es tener el nivel medio aprobado. Estos son los pasos." />
-      <Box component="ol" sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(5, 1fr)' }, listStyle: 'none', m: 0, p: 0 }}>
+      <Box component="ol" sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' }, listStyle: 'none', m: 0, p: 0 }}>
         {ETAPAS_INGRESO.map((paso, i) => (
           <Box component="li" key={paso.id} sx={{ borderTop: '3px solid', borderColor: i === 0 ? 'secondary.main' : 'primary.main', pt: 1.5 }}>
             <Typography sx={{ fontWeight: 800, fontSize: '1.5rem', color: 'text.secondary', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}>

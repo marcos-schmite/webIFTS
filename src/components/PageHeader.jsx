@@ -35,7 +35,9 @@ export default function PageHeader({ titulo, antetitulo, descripcion, miga, chil
             {descripcion}
           </Typography>
         )}
-        {children && <Box sx={{ mt: 3, display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>{children}</Box>}
+        {children && (
+          <Box sx={{ mt: 3, display: 'flex', flexWrap: 'wrap', gap: 1.5, '& > *': { width: { xs: '100%', sm: 'auto' } } }}>{children}</Box>
+        )}
       </Container>
     </Box>
   );
