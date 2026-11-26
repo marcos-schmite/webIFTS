@@ -1,7 +1,7 @@
 import { ACTIVIDADES } from './actividades.js';
 import { LISTA_CARRERAS } from './carreras.js';
 import { AUTORIDADES, CUERPO_DOCENTE } from './docentes.js';
-import { ARCHIVOS, CONSTANCIAS, ENLACES, RUTAS } from './sitio.js';
+import { ARCHIVOS, CONSTANCIAS, ENLACES, MESAS_EXAMEN, RUTAS } from './sitio.js';
 
 export const normalizar = (texto) =>
   texto
@@ -12,7 +12,7 @@ export const normalizar = (texto) =>
 const PAGINAS = [
   { titulo: 'Inicio', to: RUTAS.inicio },
   { titulo: 'Características de las carreras', detalle: 'Modalidad, días, horario y requisitos', to: RUTAS.oferta },
-  { titulo: 'Preingreso e ingresantes', detalle: 'Fechas, pasos, ficha y examen', to: RUTAS.preingreso },
+  { titulo: 'Ingreso y preinscripción', detalle: 'Fechas, pasos, documentación, examen y preguntas frecuentes', to: RUTAS.preingreso },
   { titulo: 'Horarios de cursada', detalle: 'Alumnos regulares, por división y año', to: RUTAS.regulares },
   { titulo: 'Egresados', detalle: 'Trámite de título y acto de colación', to: RUTAS.egresados },
   { titulo: 'Calendario académico', detalle: 'Mesas de exámenes, finales', to: RUTAS.calendario },
@@ -30,11 +30,9 @@ const ENLACES_EXTERNOS = [
 
 const DOCUMENTOS = [
   { titulo: 'Horarios del cuatrimestre (PDF)', href: ARCHIVOS.horarios },
-  { titulo: 'Mesas de exámenes: Higiene y Seguridad, División A (PDF)', href: ARCHIVOS.mesasHysA },
-  { titulo: 'Mesas de exámenes: Higiene y Seguridad, División B (PDF)', href: ARCHIVOS.mesasHysB },
-  { titulo: 'Mesas de exámenes: Análisis de Sistemas (PDF)', href: ARCHIVOS.mesasAds },
-  { titulo: 'Ficha de ingreso (PDF)', href: ARCHIVOS.fichaIngreso },
-  { titulo: 'Guía para ingresantes (PDF)', href: ARCHIVOS.guiaIngreso },
+  ...MESAS_EXAMEN.listas.map((m) => ({ titulo: `Mesas de exámenes ${MESAS_EXAMEN.periodo}: ${m.titulo} (PDF)`, href: m.src })),
+  ...(ARCHIVOS.fichaIngreso ? [{ titulo: 'Ficha de ingreso (PDF)', href: ARCHIVOS.fichaIngreso }] : []),
+  { titulo: 'Guía visual del ingreso (imagen)', href: ARCHIVOS.guiaIngreso },
   { titulo: 'Solicitud de título (PDF)', href: ARCHIVOS.solicitudTitulo },
   ...LISTA_CARRERAS.flatMap((c) => [
     { titulo: `Plan de estudios nuevo: ${c.nombreCorto} (PDF)`, href: c.planNuevo },

@@ -22,7 +22,7 @@ export const CONTACTO = {
   mapa: 'https://maps.app.goo.gl/qHbU46ruTYiLMxAP8',
   mapaEmbebido: 'https://maps.google.com/maps?q=Catamarca%20143%2C%20CABA%2C%20Argentina&z=16&output=embed',
   email: 'dfts_ifts19_de6@bue.edu.ar',
-  emailInscripciones: 'inscripciones.IFTS19@gmail.com',
+  emailInscripciones: 'inscripciones.ifts19@gmail.com',
   emailPreingreso: 'preingreso.ifts@bue.edu.ar',
   telefono: '(011) 2085-7745',
   telefonoEnlace: 'tel:+541120857745',
@@ -34,6 +34,7 @@ export const ENLACES = {
   siuPreinscripcion: 'https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/DGAHPEF/',
   siuGuarani: 'https://guarani-autogestionagencia.bue.edu.ar/',
   aulaVirtual: 'https://aulasvirtuales.bue.edu.ar/',
+  formacionTecnica: 'https://buenosaires.gob.ar/educacion/agencia-de-habilidades-para-el-futuro/formacion-tecnica-superior',
   fotosColacion:
     'https://docs.google.com/forms/d/e/1FAIpQLScKxCJb1BwS1dZVfdMt0tINNJv6EUtYeBkykGnjNuGL58sVpg/viewform',
 };
@@ -54,16 +55,26 @@ export const VIDEOS = {
 
 export const ARCHIVOS = {
   horarios: archivo('calendarioaca/HORARIO20262.pdf'),
-  mesasHysA: archivo('calendarioaca/MESAS DE EXÁMENES - HYSA.pdf'),
-  mesasHysB: archivo('calendarioaca/MESAS DE EXÁMENES - HYSB.pdf'),
-  mesasAds: archivo('calendarioaca/MESAS DE EXÁMENES - ADSA.pdf'),
   planNuevoAds: archivo('download/Plan Nuevo ADS.pdf'),
   planCierreAds: archivo('download/Plan Viejo ADS.pdf'),
   planNuevoHys: archivo('download/Plan Nuevo HYS.pdf'),
   planCierreHys: archivo('download/Plan Viejo HYS.pdf'),
-  fichaIngreso: archivo('download/FICHA_DE_INSCRIPCION_2026.pdf'),
-  guiaIngreso: archivo('download/Ingreso_2026.pdf'),
+  // La ficha 2027 todavía no se publicó: cuando esté, poné acá su ruta, por ejemplo
+  // archivo('download/FICHA_DE_INSCRIPCION_2027.pdf'), y aparece el botón de descarga.
+  fichaIngreso: null,
+  guiaIngreso: archivo('download/Ingreso.jpeg'),
   solicitudTitulo: archivo('download/Solicitud_de_Título.pdf'),
+};
+
+// Mesas de exámenes vigentes. Cada turno, actualizá el período y los PDF.
+export const MESAS_EXAMEN = {
+  periodo: 'Diciembre 2026',
+  listas: [
+    { id: 'planes-anteriores', pestana: 'Planes anteriores', titulo: 'Planes anteriores', src: archivo('download/2612_MESA_PLANES_ANTERIORES.pdf') },
+    { id: 'ads', pestana: 'Análisis de Sistemas', titulo: 'Análisis de Sistemas', src: archivo('download/2612_MESA_ADSA.pdf') },
+    { id: 'hys-a', pestana: 'Higiene y Seguridad · A', titulo: 'Higiene y Seguridad en el Trabajo, División A', src: archivo('download/2612_MESA_HYSA.pdf') },
+    { id: 'hys-b', pestana: 'Higiene y Seguridad · B', titulo: 'Higiene y Seguridad en el Trabajo, División B', src: archivo('download/2612_MESA_HYSB.pdf') },
+  ],
 };
 
 export const CONSTANCIAS = [

@@ -1,11 +1,29 @@
-import { Alert, Box, Button, Chip, Link, Paper, Typography } from '@mui/material';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardActionArea,
+  CardContent,
+  Chip,
+  Link,
+  Paper,
+  Typography,
+} from '@mui/material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { Link as LinkRouter } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import VideoYoutube from '../components/VideoYoutube.jsx';
-import { CICLO_INGRESO, CRONOGRAMA_INGRESO, estadoDeEtapa, fechaDeHoy, formatearFecha } from '../data/ingreso.js';
+import { LISTA_CARRERAS } from '../data/carreras.js';
+import { CICLO_INGRESO, ETAPAS_INGRESO, RECESO, estadoDeEtapa, fechaDeHoy, formatearFecha, textoFechas } from '../data/ingreso.js';
 import { ARCHIVOS, CONTACTO, ENLACES, VIDEOS } from '../data/sitio.js';
 
 const ESTADOS = {
@@ -14,180 +32,294 @@ const ESTADOS = {
   finalizada: { etiqueta: 'Finalizada', color: 'default', variante: 'outlined' },
 };
 
-const PASOS = [
+const DOCUMENTACION_SIU = [
+  'DNI.',
+  'Título o documentación que acredite el secundario completo.',
+  'Datos personales y un correo electrónico que revises seguido.',
+];
+
+const DOCUMENTACION_INSTITUTO = [
+  'Ficha de ingreso del instituto.',
+  'Carpeta de tres solapas.',
+  'Foto carnet 4 × 4.',
+  'Fotocopia del DNI.',
+  'Fotocopia del título analítico.',
+];
+
+const PREGUNTAS = [
   {
-    titulo: 'Completá la ficha de ingreso',
-    puntos: ['Imprimila y completala con letra clara.'],
-    acciones: [{ etiqueta: 'Descargar ficha', href: ARCHIVOS.fichaIngreso, icono: DownloadOutlinedIcon }],
+    pregunta: '¿Es obligatorio hacer el curso de preingreso?',
+    respuesta: 'No, es optativo. Igual te recomendamos recorrer los contenidos y hacer las actividades, porque te ayudan a prepararte para el examen.',
   },
   {
-    titulo: 'Preinscribite en el SIU Guaraní',
-    puntos: [
-      'Cargá todos tus datos: solo se tienen en cuenta las preinscripciones completas y con documentación.',
-      'Elegí la tecnicatura y el instituto (una sola carrera), el horario y la modalidad.',
-      'Subí tu DNI y el título que certifica el secundario completo.',
-      'Descargá el comprobante. En unos 2 días hábiles te llega un correo con más información.',
-    ],
-    acciones: [
-      { etiqueta: 'Primera vez: crear usuario', href: ENLACES.siuPreinscripcion, icono: OpenInNewIcon, destacada: true },
-      { etiqueta: 'Ya tengo usuario', href: ENLACES.siuGuarani, icono: OpenInNewIcon },
-    ],
+    pregunta: '¿El examen es presencial?',
+    respuesta: 'Sí. Es obligatorio, se rinde en el instituto donde te preinscribiste, dura 90 minutos y tenés un solo intento.',
   },
   {
-    titulo: 'Hacé el curso de preingreso (optativo)',
-    puntos: [
-      'Con la preinscripción terminada tenés acceso al Aula Virtual; la matriculación se hace cada lunes.',
-      'Para entrar por primera vez, tu usuario es el DNI sin puntos.',
-    ],
-    acciones: [{ etiqueta: 'Ir al Aula Virtual', href: ENLACES.aulaVirtual, icono: OpenInNewIcon }],
+    pregunta: '¿Cuándo recibo el acceso al curso?',
+    respuesta: 'Cuando completes bien la preinscripción, te llegan las instrucciones por correo. La matriculación al aula virtual se hace cada tres días hábiles.',
   },
   {
-    titulo: 'Rendí el examen obligatorio',
-    puntos: [
-      'Es en el Aula Virtual, tenés un solo intento y 90 minutos.',
-      'Se realiza en el instituto donde te preinscribiste: acercate para recibir más información.',
-    ],
+    pregunta: '¿Cómo se asignan las vacantes?',
+    respuesta: 'Por orden de mérito, según el puntaje obtenido y las vacantes disponibles. El instituto te indica los pasos para confirmar tu vacante.',
   },
   {
-    titulo: 'Confirmá tu vacante',
-    puntos: [
-      'Las vacantes son limitadas y se asignan por orden de mérito, según el puntaje obtenido.',
-      'El instituto te avisa cuándo presentar la documentación que cargaste en el SIU para validar la vacante.',
-    ],
+    pregunta: '¿Qué hago si tengo problemas con el SIU Guaraní?',
+    respuesta: `Para consultas sobre el acceso al SIU o al aula virtual, escribí a ${CONTACTO.emailPreingreso}.`,
   },
 ];
 
-function FilaCronograma({ etapa, hoy }) {
+const irAPasos = () => document.getElementById('pasos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+function ListaSimple({ items }) {
+  return (
+    <Box component="ul" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 0.75 }}>
+      {items.map((item) => (
+        <li key={item}>
+          <Typography sx={{ lineHeight: 1.5 }}>{item}</Typography>
+        </li>
+      ))}
+    </Box>
+  );
+}
+
+function PasoIngreso({ etapa, numero, hoy }) {
   const estado = ESTADOS[estadoDeEtapa(etapa, hoy)];
-  const fechas = etapa.etiqueta ?? `Del ${formatearFecha(etapa.desde)} al ${formatearFecha(etapa.hasta)}, inclusive`;
 
   return (
-    <Box
-      component="li"
-      sx={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 1.5,
-        py: 1.75,
-        px: 2.5,
-        '&:not(:last-of-type)': { borderBottom: '1px solid', borderColor: 'divider' },
-      }}
-    >
-      <Box sx={{ flexGrow: 1, minWidth: 220, flexBasis: 0 }}>
-        <Typography variant="h3" component="p" sx={{ fontSize: '1.02rem' }}>
-          {etapa.titulo}
+    <Paper component="li" variant="outlined" sx={{ p: { xs: 2.5, md: 3 }, display: 'flex', gap: 2, backgroundImage: 'none' }}>
+      <Box
+        aria-hidden
+        sx={{
+          width: 40,
+          height: 40,
+          flexShrink: 0,
+          display: 'grid',
+          placeItems: 'center',
+          borderRadius: 1,
+          fontWeight: 800,
+          fontSize: '1.1rem',
+          bgcolor: estado?.etiqueta === 'Abierta ahora' ? 'primary.main' : 'action.selected',
+          color: estado?.etiqueta === 'Abierta ahora' ? 'primary.contrastText' : 'text.primary',
+        }}
+      >
+        {numero}
+      </Box>
+      <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 0.5 }}>
+          <Typography variant="h3" component="h3">
+            {etapa.titulo}
+          </Typography>
+          {etapa.nota && <Chip size="small" label={etapa.nota} variant="outlined" color="secondary" />}
+          {estado && <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} sx={{ ml: { sm: 'auto' } }} />}
+        </Box>
+        <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.75 }}>
+          {textoFechas(etapa)}
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {fechas}
+        <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
+          {etapa.detalle}
         </Typography>
       </Box>
-      <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} />
-    </Box>
+    </Paper>
   );
 }
 
 export default function Preingreso() {
   const hoy = fechaDeHoy();
-  const cicloTerminado = CRONOGRAMA_INGRESO.every((etapa) => estadoDeEtapa(etapa, hoy) === 'finalizada');
+  const preinscripcion = ETAPAS_INGRESO[0];
+  const preinscripcionAbierta = estadoDeEtapa(preinscripcion, hoy) === 'abierta';
+  const cicloTerminado = ETAPAS_INGRESO.every((etapa) => !['abierta', 'proxima'].includes(estadoDeEtapa(etapa, hoy)));
 
   return (
     <>
       <PageHeader
-        titulo="Preingreso"
-        antetitulo="Ingresantes"
-        descripcion="Fechas, pasos y documentación para empezar a estudiar en el IFTS N.º 19."
+        titulo={`Ingreso ${CICLO_INGRESO}`}
+        antetitulo="Ingresantes · Tu futuro empieza acá"
+        descripcion="¿Querés estudiar una tecnicatura superior? Te acompañamos paso a paso para que sepas qué hacer, cuándo hacerlo y dónde consultar."
       >
-        <Button variant="contained" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.fichaIngreso} target="_blank" rel="noopener noreferrer">
-          Ficha de ingreso
+        <Button variant="contained" size="large" endIcon={<OpenInNewIcon />} href={ENLACES.siuPreinscripcion} target="_blank" rel="noopener noreferrer">
+          Comenzar preinscripción
         </Button>
-        <Button variant="outlined" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.guiaIngreso} target="_blank" rel="noopener noreferrer">
-          Guía para ingresantes (PDF)
+        <Button variant="outlined" size="large" onClick={irAPasos}>
+          Conocer los pasos
         </Button>
       </PageHeader>
 
       <Seccion>
-        <EncabezadoSeccion antetitulo="Lo que tenés que saber" titulo={`Cronograma del ingreso ${CICLO_INGRESO}`} />
+        {preinscripcionAbierta && (
+          <Alert severity="success" sx={{ mb: 4, maxWidth: 820 }}>
+            La preinscripción {CICLO_INGRESO} está abierta hasta el {formatearFecha(preinscripcion.hasta)}.
+          </Alert>
+        )}
         {cicloTerminado && (
-          <Alert severity="info" sx={{ mb: 2.5, maxWidth: 820 }}>
-            Las etapas del ingreso {CICLO_INGRESO} ya finalizaron y este sitio todavía no tiene publicadas las fechas del próximo ciclo. Para consultas, escribí a{' '}
+          <Alert severity="info" sx={{ mb: 4, maxWidth: 820 }}>
+            Las etapas del ingreso {CICLO_INGRESO} ya finalizaron. Para consultas, escribí a{' '}
             <Link href={`mailto:${CONTACTO.emailInscripciones}`}>{CONTACTO.emailInscripciones}</Link>.
           </Alert>
         )}
-        <Paper variant="outlined" component="ol" sx={{ listStyle: 'none', m: 0, p: 0, maxWidth: 820, backgroundImage: 'none' }}>
-          {CRONOGRAMA_INGRESO.map((etapa) => (
-            <FilaCronograma key={etapa.id} etapa={etapa} hoy={hoy} />
-          ))}
-        </Paper>
-      </Seccion>
-
-      <Seccion alterna>
-        <EncabezadoSeccion antetitulo="Paso a paso" titulo="Cómo inscribirte" />
-        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2, maxWidth: 820 }}>
-          {PASOS.map((paso, i) => (
-            <Paper component="li" variant="outlined" key={paso.titulo} sx={{ p: { xs: 2.5, md: 3 }, display: 'flex', gap: 2, backgroundImage: 'none' }}>
-              <Box
-                aria-hidden
-                sx={{
-                  width: 36,
-                  height: 36,
-                  flexShrink: 0,
-                  display: 'grid',
-                  placeItems: 'center',
-                  borderRadius: 1,
-                  fontWeight: 800,
-                  bgcolor: 'primary.main',
-                  color: 'primary.contrastText',
-                }}
-              >
-                {i + 1}
-              </Box>
-              <Box sx={{ minWidth: 0 }}>
-                <Typography variant="h3" sx={{ mb: 1 }}>
-                  {paso.titulo}
-                </Typography>
-                <Box component="ul" sx={{ m: 0, pl: 2.25, color: 'text.secondary' }}>
-                  {paso.puntos.map((punto) => (
-                    <li key={punto}>
-                      <Typography variant="body2" sx={{ lineHeight: 1.65 }}>
-                        {punto}
-                      </Typography>
-                    </li>
-                  ))}
-                </Box>
-                {paso.acciones && (
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.75 }}>
-                    {paso.acciones.map(({ etiqueta, href, icono: Icono, destacada }) => (
-                      <Button key={etiqueta} size="small" variant={destacada ? 'contained' : 'outlined'} endIcon={<Icono />} href={href} target="_blank" rel="noopener noreferrer">
-                        {etiqueta}
-                      </Button>
-                    ))}
+        <EncabezadoSeccion antetitulo="Turno noche" titulo="Elegí tu carrera" descripcion="En el IFTS 19 podés estudiar cualquiera de las dos tecnicaturas en turno noche." />
+        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+          {LISTA_CARRERAS.map((carrera) => (
+            <Card key={carrera.id} variant="outlined" sx={{ backgroundImage: 'none' }}>
+              <CardActionArea component={LinkRouter} to={carrera.ruta} sx={{ height: '100%' }}>
+                <CardContent sx={{ p: 3 }}>
+                  <Chip size="small" label="Turno noche" color={carrera.color} variant="outlined" sx={{ mb: 1.5 }} />
+                  <Typography variant="h3" sx={{ mb: 1 }}>
+                    {carrera.titulo}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 1.5 }}>
+                    {carrera.resumen}
+                  </Typography>
+                  <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontWeight: 700, color: `${carrera.color}.main` }}>
+                    Ver la carrera <ArrowForwardIcon fontSize="small" aria-hidden />
                   </Box>
-                )}
-              </Box>
-            </Paper>
+                </CardContent>
+              </CardActionArea>
+            </Card>
           ))}
         </Box>
-        <Alert severity="info" variant="outlined" sx={{ mt: 2.5, maxWidth: 820 }}>
-          Si tenés más de 25 años y no terminaste el secundario, escribí a{' '}
-          <Link href={`mailto:${CONTACTO.emailPreingreso}`}>{CONTACTO.emailPreingreso}</Link>.
-        </Alert>
+      </Seccion>
+
+      <Seccion alterna id="pasos" sx={{ scrollMarginTop: 72 }}>
+        <EncabezadoSeccion
+          antetitulo="Paso a paso"
+          titulo={`Tu camino para ingresar en ${CICLO_INGRESO}`}
+          descripcion="Cinco pasos, con las fechas importantes."
+        />
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2, maxWidth: 860 }}>
+          {ETAPAS_INGRESO.map((etapa, i) => (
+            <PasoIngreso key={etapa.id} etapa={etapa} numero={i + 1} hoy={hoy} />
+          ))}
+        </Box>
+        <Box sx={{ display: 'grid', gap: 1.5, mt: 3, maxWidth: 860 }}>
+          <Alert severity="warning">
+            <strong>El curso es optativo, pero el examen es obligatorio y presencial.</strong> Aprovechá el curso para llegar mejor preparado.
+          </Alert>
+          <Alert severity="info" variant="outlined">
+            Receso escolar: del {formatearFecha(RECESO.desde)} al {formatearFecha(RECESO.hasta)}.
+          </Alert>
+          <Alert severity="info" variant="outlined">
+            Usá un correo electrónico donde figuren tu nombre y apellido, y guardá tus usuarios y contraseñas para entrar más rápido sin tener que blanquearlas.
+          </Alert>
+        </Box>
       </Seccion>
 
       <Seccion>
-        <EncabezadoSeccion antetitulo="Videotutoriales" titulo="Mirá cómo se hace" />
+        <EncabezadoSeccion antetitulo="SIU Guaraní" titulo="¿Cómo hago la preinscripción?" />
+        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 960 }}>
+          <Paper variant="outlined" sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 1.5, backgroundImage: 'none' }}>
+            <Typography variant="h3">Si es tu primera vez</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
+              Creá tu usuario en el SIU Guaraní, completá los datos, elegí la carrera y descargá el comprobante de preinscripción.
+            </Typography>
+            <Button variant="contained" endIcon={<OpenInNewIcon />} href={ENLACES.siuPreinscripcion} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
+              Ir al SIU Guaraní
+            </Button>
+          </Paper>
+          <Paper variant="outlined" sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 1.5, backgroundImage: 'none' }}>
+            <Typography variant="h3">Si ya tenés usuario</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
+              Entrá al portal de alumnos con tus datos de acceso y hacé la preinscripción desde ahí.
+            </Typography>
+            <Button variant="outlined" endIcon={<OpenInNewIcon />} href={ENLACES.siuGuarani} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
+              Portal de alumnos
+            </Button>
+          </Paper>
+        </Box>
+        <Box sx={{ mt: 2.5, maxWidth: 960 }}>
+          <ListaSimple
+            items={[
+              'Solo podés preinscribirte en una carrera.',
+              'Revisá el horario y la modalidad antes de terminar.',
+              'Si te preinscribiste en otro cuatrimestre y no cursaste, tenés que anular esa preinscripción antes de hacer una nueva.',
+            ]}
+          />
+        </Box>
+      </Seccion>
+
+      <Seccion alterna>
+        <EncabezadoSeccion antetitulo="Requisitos" titulo="Documentación que vas a necesitar" />
+        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 960 }}>
+          <Paper variant="outlined" sx={{ p: 3, backgroundImage: 'none' }}>
+            <Typography variant="h3" sx={{ mb: 1.5 }}>
+              Para la preinscripción en el SIU Guaraní
+            </Typography>
+            <ListaSimple items={DOCUMENTACION_SIU} />
+            <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
+              Si tenés más de 25 años y no terminaste el secundario, consultá a{' '}
+              <Link href={`mailto:${CONTACTO.emailPreingreso}`}>{CONTACTO.emailPreingreso}</Link>.
+            </Typography>
+          </Paper>
+          <Paper variant="outlined" sx={{ p: 3, backgroundImage: 'none' }}>
+            <Typography variant="h3" sx={{ mb: 1.5 }}>
+              Para entregar en el IFTS 19
+            </Typography>
+            <ListaSimple items={DOCUMENTACION_INSTITUTO} />
+            <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
+              El instituto te avisa cuándo presentar la documentación para validar la vacante.
+            </Typography>
+            {ARCHIVOS.fichaIngreso ? (
+              <Button variant="outlined" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.fichaIngreso} target="_blank" rel="noopener noreferrer" sx={{ mt: 2 }}>
+                Descargar ficha de ingreso {CICLO_INGRESO}
+              </Button>
+            ) : (
+              <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+                La ficha de ingreso {CICLO_INGRESO} va a estar disponible acá cuando se publique.
+              </Typography>
+            )}
+          </Paper>
+        </Box>
+      </Seccion>
+
+      <Seccion>
+        <EncabezadoSeccion antetitulo="Dudas" titulo="Preguntas frecuentes" />
+        <Box sx={{ maxWidth: 860 }}>
+          {PREGUNTAS.map(({ pregunta, respuesta }) => (
+            <Accordion key={pregunta} variant="outlined" sx={{ '&:not(:last-of-type)': { borderBottom: 0 } }}>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography sx={{ fontWeight: 700 }}>{pregunta}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.6 }}>{respuesta}</Typography>
+              </AccordionDetails>
+            </Accordion>
+          ))}
+        </Box>
+      </Seccion>
+
+      <Seccion alterna>
+        <EncabezadoSeccion antetitulo="De un vistazo" titulo={`Guía visual del ingreso ${CICLO_INGRESO}`} />
+        <Box component="figure" sx={{ m: 0, maxWidth: 1000 }}>
+          <Box
+            component="img"
+            src={ARCHIVOS.guiaIngreso}
+            alt={`Infografía con los pasos para ingresar al IFTS 19 en ${CICLO_INGRESO}: preinscripción, elección de carrera, curso optativo, examen presencial y confirmación de vacante`}
+            loading="lazy"
+            sx={{ width: '100%', height: 'auto', display: 'block', borderRadius: 2, border: '1px solid', borderColor: 'divider', bgcolor: '#ffffff' }}
+          />
+          <Button component="a" href={ARCHIVOS.guiaIngreso} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewIcon />} sx={{ mt: 1.5 }}>
+            Abrir la imagen en tamaño completo
+          </Button>
+        </Box>
+      </Seccion>
+
+      <Seccion>
+        <EncabezadoSeccion antetitulo="Tutoriales" titulo="Mirá cómo se hace" />
         <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           <VideoYoutube {...VIDEOS.preinscripcion} />
           <VideoYoutube {...VIDEOS.aulaVirtual} />
         </Box>
+        <Button href={ENLACES.formacionTecnica} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewIcon />} sx={{ mt: 2.5 }}>
+          Más información: Formación Técnica Superior en la Ciudad
+        </Button>
       </Seccion>
 
       <Seccion alterna>
-        <EncabezadoSeccion antetitulo="Consultas" titulo="¿Tenés dudas?" />
-        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 820 }}>
+        <EncabezadoSeccion antetitulo="Consultas" titulo="¿Necesitás ayuda?" />
+        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, maxWidth: 860 }}>
           {[
-            { titulo: 'Inscripciones del IFTS N.º 19', email: CONTACTO.emailInscripciones },
-            { titulo: 'Preingreso a tecnicaturas (Ciudad)', email: CONTACTO.emailPreingreso },
+            { titulo: 'Sobre el proceso, el SIU y el aula virtual', email: CONTACTO.emailPreingreso },
+            { titulo: 'Consultas al IFTS 19', email: CONTACTO.emailInscripciones },
           ].map(({ titulo, email }) => (
             <Paper key={email} variant="outlined" sx={{ p: 2.5, display: 'flex', gap: 1.5, backgroundImage: 'none' }}>
               <EmailOutlinedIcon color="secondary" aria-hidden />

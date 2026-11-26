@@ -1,6 +1,8 @@
 import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Chip, Container, Typography } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import HowToRegOutlinedIcon from '@mui/icons-material/HowToRegOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { Link as LinkRouter } from 'react-router-dom';
 import Beneficios from '../components/Beneficios.jsx';
@@ -9,15 +11,65 @@ import Hero from '../components/Hero.jsx';
 import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import { LISTA_CARRERAS } from '../data/carreras.js';
 import { PERIODO_HORARIOS } from '../data/horarios.js';
-import { ARCHIVOS, RUTAS } from '../data/sitio.js';
+import { CICLO_INGRESO, ETAPAS_INGRESO, estadoDeEtapa, formatearFecha, textoFechas } from '../data/ingreso.js';
+import { ARCHIVOS, MESAS_EXAMEN, RUTAS } from '../data/sitio.js';
 import useTituloPagina from '../hooks/useTituloPagina.js';
 
-const PASOS_INGRESO = [
-  { titulo: 'Preinscribite', texto: 'Completá la ficha de ingreso y anotate en el SIU Guaraní dentro de las fechas publicadas.' },
-  { titulo: 'Prepará el examen', texto: 'Si querés, hacé el curso de preingreso optativo en el Aula Virtual.' },
-  { titulo: 'Rendí el examen', texto: 'Es obligatorio: las vacantes se asignan por orden de mérito.' },
-  { titulo: 'Confirmá tu vacante', texto: 'Revisá la asignación en las fechas indicadas y presentá tu documentación.' },
-];
+function textoPreinscripcion() {
+  const preinscripcion = ETAPAS_INGRESO[0];
+  const estado = estadoDeEtapa(preinscripcion);
+  if (estado === 'abierta') return `Preinscripción abierta hasta el ${formatearFecha(preinscripcion.hasta)}.`;
+  if (estado === 'proxima') return `La preinscripción abre el ${formatearFecha(preinscripcion.desde)}.`;
+  return 'Conocé los pasos y las fechas para ingresar.';
+}
+
+function TarjetaNovedad({ to, color, icono: Icono, antetitulo, titulo, texto }) {
+  return (
+    <Card elevation={0} sx={{ bgcolor: color, color: '#ffffff', backgroundImage: 'none' }}>
+      <CardActionArea component={LinkRouter} to={to} sx={{ height: '100%', p: { xs: 2.5, md: 3.5 }, display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Icono sx={{ fontSize: 40, flexShrink: 0, opacity: 0.9 }} aria-hidden />
+        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+          <Typography variant="overline" component="p" sx={{ opacity: 0.85, lineHeight: 1.5 }}>
+            {antetitulo}
+          </Typography>
+          <Typography component="h2" sx={{ fontWeight: 800, fontSize: { xs: '1.2rem', md: '1.4rem' }, lineHeight: 1.25 }}>
+            {titulo}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 0.75, opacity: 0.92 }}>
+            {texto}
+          </Typography>
+        </Box>
+        <ArrowForwardIcon sx={{ flexShrink: 0 }} aria-hidden />
+      </CardActionArea>
+    </Card>
+  );
+}
+
+// Accesos destacados, como los dos botones del inicio del sitio anterior.
+function Novedades() {
+  return (
+    <Box component="section" aria-label="Novedades" sx={{ bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 }, display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+        <TarjetaNovedad
+          to={RUTAS.preingreso}
+          color="#3264be"
+          icono={HowToRegOutlinedIcon}
+          antetitulo={`Ingreso ${CICLO_INGRESO}`}
+          titulo="¿Querés estudiar con nosotros? Preinscribite"
+          texto={textoPreinscripcion()}
+        />
+        <TarjetaNovedad
+          to={RUTAS.calendario}
+          color="#0f7f0f"
+          icono={CalendarMonthOutlinedIcon}
+          antetitulo="Alumnos regulares"
+          titulo={`Mesas de exámenes · ${MESAS_EXAMEN.periodo}`}
+          texto="Consultá los llamados de tu carrera o plan."
+        />
+      </Container>
+    </Box>
+  );
+}
 
 function AvisoHorarios() {
   return (
@@ -82,18 +134,21 @@ function Carreras() {
 function ComoIngresar() {
   return (
     <Seccion alterna>
-      <EncabezadoSeccion antetitulo="Preingreso" titulo="¿Cómo ingresar?" descripcion="El requisito es tener el nivel medio aprobado. Estos son los pasos." />
-      <Box component="ol" sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, listStyle: 'none', m: 0, p: 0 }}>
-        {PASOS_INGRESO.map((paso, i) => (
-          <Box component="li" key={paso.titulo} sx={{ borderTop: '3px solid', borderColor: i === 0 ? 'secondary.main' : 'primary.main', pt: 1.5 }}>
+      <EncabezadoSeccion antetitulo={`Ingreso ${CICLO_INGRESO}`} titulo="¿Cómo ingresar?" descripcion="El requisito es tener el nivel medio aprobado. Estos son los pasos." />
+      <Box component="ol" sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(5, 1fr)' }, listStyle: 'none', m: 0, p: 0 }}>
+        {ETAPAS_INGRESO.map((paso, i) => (
+          <Box component="li" key={paso.id} sx={{ borderTop: '3px solid', borderColor: i === 0 ? 'secondary.main' : 'primary.main', pt: 1.5 }}>
             <Typography sx={{ fontWeight: 800, fontSize: '1.5rem', color: 'text.secondary', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}>
               {i + 1}
             </Typography>
             <Typography variant="h3" sx={{ mt: 0.5, mb: 0.75 }}>
               {paso.titulo}
             </Typography>
+            <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
+              {textoFechas(paso)}
+            </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
-              {paso.texto}
+              {paso.resumen}
             </Typography>
           </Box>
         ))}
@@ -110,6 +165,7 @@ export default function Inicio() {
 
   return (
     <>
+      <Novedades />
       <Beneficios />
       <Hero />
       <Galeria />
