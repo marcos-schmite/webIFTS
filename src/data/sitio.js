@@ -1,20 +1,19 @@
-// Datos generales del sitio. Si los archivos se mudan de servidor,
-// alcanza con cambiar BASE_ARCHIVOS.
-const BASE_ARCHIVOS = 'https://ifts19.edu.ar/sitio/src';
-const archivo = (ruta) => `${BASE_ARCHIVOS}/${encodeURI(ruta)}`;
+// Datos generales del sitio. Todos los archivos (imágenes, PDF, constancias y video)
+// están dentro del sitio, en la carpeta public/: no dependen de ningún otro servidor.
+// Para reemplazar uno, copiá el archivo nuevo en public/ y actualizá su ruta acá.
 
 export const INSTITUTO = {
   nombre: 'IFTS N.º 19',
   nombreCompleto: 'Instituto de Formación Técnica Superior N.º 19',
   distrito: 'D.E. 6',
-  logo: archivo('images/slides/logo ifts.png'),
-  video: archivo('Presenta25.mp4'),
+  logo: '/img/logo-ifts-192.png',
+  video: '/video/presentacion.mp4',
 };
 
 export const IMAGENES = {
-  sistemas: archivo('images/sistemas.jpg'),
-  higiene: archivo('images/higiene-seguridad.jpg'),
-  estudiantes: archivo('images/estudiantes.jpg'),
+  sistemas: '/img/sistemas.webp',
+  higiene: '/img/higiene-seguridad.webp',
+  estudiantes: '/img/estudiantes.webp',
 };
 
 export const CONTACTO = {
@@ -54,26 +53,27 @@ export const VIDEOS = {
 };
 
 export const ARCHIVOS = {
-  horarios: archivo('calendarioaca/HORARIO20262.pdf'),
-  planNuevoAds: archivo('download/Plan Nuevo ADS.pdf'),
-  planCierreAds: archivo('download/Plan Viejo ADS.pdf'),
-  planNuevoHys: archivo('download/Plan Nuevo HYS.pdf'),
-  planCierreHys: archivo('download/Plan Viejo HYS.pdf'),
-  // La ficha 2027 todavía no se publicó: cuando esté, poné acá su ruta, por ejemplo
-  // archivo('download/FICHA_DE_INSCRIPCION_2027.pdf'), y aparece el botón de descarga.
+  horarios: '/docs/horarios-2026-2c.pdf',
+  planNuevoAds: '/docs/planes/plan-nuevo-ads.pdf',
+  planCierreAds: '/docs/planes/plan-cierre-ads.pdf',
+  planNuevoHys: '/docs/planes/plan-nuevo-hys.pdf',
+  planCierreHys: '/docs/planes/plan-cierre-hys.pdf',
+  // La ficha 2027 todavía no se publicó: cuando esté, copiá el PDF en public/docs/ y poné
+  // su ruta acá, por ejemplo '/docs/ficha-ingreso-2027.pdf', y aparece el botón de descarga.
   fichaIngreso: null,
-  guiaIngreso: archivo('download/Ingreso.jpeg'),
-  solicitudTitulo: archivo('download/Solicitud_de_Título.pdf'),
+  guiaIngreso: '/img/guia-ingreso-2027.webp',
+  solicitudTitulo: '/docs/solicitud-de-titulo.pdf',
 };
 
-// Mesas de exámenes vigentes. Cada turno, actualizá el período y los PDF.
+// Mesas de exámenes vigentes. Cada turno, copiá los PDF nuevos en public/docs/mesas/
+// y actualizá el período y las rutas.
 export const MESAS_EXAMEN = {
   periodo: 'Diciembre 2026',
   listas: [
-    { id: 'planes-anteriores', pestana: 'Planes anteriores', titulo: 'Planes anteriores', src: archivo('download/2612_MESA_PLANES_ANTERIORES.pdf') },
-    { id: 'ads', pestana: 'Análisis de Sistemas', titulo: 'Análisis de Sistemas', src: archivo('download/2612_MESA_ADSA.pdf') },
-    { id: 'hys-a', pestana: 'Higiene y Seguridad · A', titulo: 'Higiene y Seguridad en el Trabajo, División A', src: archivo('download/2612_MESA_HYSA.pdf') },
-    { id: 'hys-b', pestana: 'Higiene y Seguridad · B', titulo: 'Higiene y Seguridad en el Trabajo, División B', src: archivo('download/2612_MESA_HYSB.pdf') },
+    { id: 'planes-anteriores', pestana: 'Planes anteriores', titulo: 'Planes anteriores', src: '/docs/mesas/mesas-2612-planes-anteriores.pdf' },
+    { id: 'ads', pestana: 'Análisis de Sistemas', titulo: 'Análisis de Sistemas', src: '/docs/mesas/mesas-2612-ads.pdf' },
+    { id: 'hys-a', pestana: 'Higiene y Seguridad · A', titulo: 'Higiene y Seguridad en el Trabajo, División A', src: '/docs/mesas/mesas-2612-hys-a.pdf' },
+    { id: 'hys-b', pestana: 'Higiene y Seguridad · B', titulo: 'Higiene y Seguridad en el Trabajo, División B', src: '/docs/mesas/mesas-2612-hys-b.pdf' },
   ],
 };
 
@@ -81,20 +81,20 @@ export const CONSTANCIAS = [
   {
     id: 'regular',
     titulo: 'Constancia de alumno regular',
-    higiene: archivo('Certificados/constanciash_Regular.docx'),
-    sistemas: archivo('Certificados/constanciaas_Regular.docx'),
+    higiene: '/docs/constancias/constancia-regular-higiene.docx',
+    sistemas: '/docs/constancias/constancia-regular-sistemas.docx',
   },
   {
     id: 'parcial',
     titulo: 'Certificado de examen parcial',
-    higiene: archivo('Certificados/constanciash_Parcial.docx'),
-    sistemas: archivo('Certificados/constanciaas_Parcial.docx'),
+    higiene: '/docs/constancias/constancia-parcial-higiene.docx',
+    sistemas: '/docs/constancias/constancia-parcial-sistemas.docx',
   },
   {
     id: 'final',
     titulo: 'Certificado de examen final',
-    higiene: archivo('Certificados/constanciash_Final.docx'),
-    sistemas: archivo('Certificados/constanciaas_Final.docx'),
+    higiene: '/docs/constancias/constancia-final-higiene.docx',
+    sistemas: '/docs/constancias/constancia-final-sistemas.docx',
   },
 ];
 

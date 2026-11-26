@@ -25,7 +25,18 @@ Todo el contenido está en `src/data/`:
 | Plan de estudios y textos de las carreras | `carreras.js` |
 | Contacto, enlaces, PDF, constancias y menú | `sitio.js` |
 
-Las mesas de exámenes y los horarios en PDF se leen del servidor actual (`BASE_ARCHIVOS` en `sitio.js`). Si se reemplaza un PDF manteniendo el nombre, el sitio lo muestra sin cambios; si cambia el nombre, hay que actualizar `ARCHIVOS`. Si el servidor se da de baja, hay que mover los archivos y cambiar `BASE_ARCHIVOS`.
+Todos los archivos viven dentro del sitio, en `public/`, así que no dependen de ningún otro servidor:
+
+| Carpeta | Contenido |
+| --- | --- |
+| `public/img/` | Logo, fotos de las carreras y guía visual del ingreso (WebP) |
+| `public/docs/` | Horarios, planes de estudio, solicitud de título y constancias |
+| `public/docs/mesas/` | Mesas de exámenes del turno vigente |
+| `public/video/` | Video de presentación, comprimido para la web |
+
+Para reemplazar un archivo, copiá el nuevo en su carpeta y actualizá la ruta en `sitio.js`. Si mantenés el mismo nombre, no hace falta tocar el código.
+
+Para convertir una imagen a WebP liviano: `ffmpeg -i foto.jpg -vf "scale='min(1280,iw)':-2" -c:v libwebp -quality 80 foto.webp`.
 
 Las fotos de la **Galería** del inicio están en `public/galeria/` y sus descripciones en `src/data/galeria.js`. Son fotos de stock con licencia CC0 o de dominio público.
 
@@ -33,7 +44,7 @@ Las fotos de la **Galería** del inicio están en `public/galeria/` y sus descri
 
 La página **Actividades** (`/actividades`) muestra las salidas, talleres y proyectos de los estudiantes.
 
-1. Copiá las fotos en `public/actividades/<nombre-de-la-actividad>/`. Conviene que sean JPG de unos 1280 px de ancho, para que carguen rápido.
+1. Copiá las fotos en `public/actividades/<nombre-de-la-actividad>/`. Conviene que sean WebP o JPG de unos 1280 px de ancho, para que carguen rápido.
 2. En `src/data/actividades.js`, agregá un bloque al principio de la lista con el título, la fecha, la carrera, una descripción breve y la lista de fotos.
 3. Subí los cambios a `main`: Netlify publica solo.
 
