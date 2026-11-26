@@ -3,9 +3,11 @@ import { Box, CircularProgress } from '@mui/material';
 import { Outlet, useLocation } from 'react-router-dom';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
+import useSeo from '../hooks/useSeo.js';
 
 export default function Layout() {
   const { pathname } = useLocation();
+  useSeo();
   const principal = useRef(null);
   const primeraCarga = useRef(true);
 

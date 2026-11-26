@@ -11,7 +11,25 @@ npm run build    # genera dist/
 npm run lint
 ```
 
-El sitio se publica en Netlify. La configuración de build está en `netlify.toml`. `public/_redirects` envía todas las rutas a `index.html`, para que las direcciones internas (como `/preingreso`) funcionen al recargar. En otro hosting habría que configurar una regla equivalente.
+El sitio se publica en Netlify. La configuración de build está en `netlify.toml`.
+
+## SEO
+
+`npm run build` compila con Vite y después corre `scripts/seo.mjs`, que genera en `dist/`:
+
+- Un HTML por página (`docentes.html`, `oferta-academica/analisis-de-sistemas.html`…) con su título, descripción, dirección canónica, datos estructurados (schema.org) y el texto principal, para que Google lo lea sin ejecutar JavaScript.
+- `404.html`, que se sirve con código 404 para las direcciones que no existen.
+- `sitemap.xml` y `robots.txt`.
+- `_redirects`: redirecciones permanentes desde las direcciones del sitio anterior (`/sitio/*.php`) y la regla de cada página.
+
+Los títulos y descripciones de cada página están en `src/data/seo.js`. Si se agrega una ruta nueva, hay que sumarla ahí; si no, responde como página no encontrada. La dirección pública del sitio la toma de la variable `URL` que define Netlify al compilar.
+
+Para posicionarse, además del sitio en sí, conviene:
+
+1. Apuntar el dominio del instituto a este sitio: las redirecciones 301 trasladan el posicionamiento que ya tienen las direcciones viejas.
+2. Dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
+3. Crear o reclamar el Perfil de Empresa de Google del instituto, con la misma dirección y el mismo teléfono que figuran en el sitio.
+4. Pedir que los enlaces oficiales (Agencia, AMET, redes) apunten a este sitio.
 
 ## Dónde actualizar el contenido
 
@@ -48,7 +66,7 @@ La página **Docentes** lee la [planilla de docentes](https://docs.google.com/sp
 - **Columna de autoridades:** cada cargo en MAYÚSCULAS y sin coma (por ejemplo, `BEDELES`), seguido de las personas que lo ocupan, una por fila.
 - **Nombres:** como `Apellido, Nombre`. Si el apellido está en mayúsculas, el sitio lo muestra con mayúscula inicial.
 
-Si la planilla no responde, se muestra la copia de respaldo de `src/data/docentes.js`. El buscador del sitio usa esa copia, así que conviene actualizarla de vez en cuando.
+El buscador del sitio también lee la planilla. Si la planilla no responde, los dos usan la copia de respaldo de `src/data/docentes.js`.
 
 ## Cómo sumar fotos de actividades
 

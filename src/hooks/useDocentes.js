@@ -4,16 +4,14 @@ import { parsearCsv } from '../utils/csv.js';
 
 const RESPALDO = { autoridades: AUTORIDADES, cuerpoDocente: CUERPO_DOCENTE, origen: 'respaldo' };
 
-// Lee autoridades y docentes de la planilla de Google. Mientras carga, o si la planilla
-// no responde o cambió de formato, devuelve la copia de respaldo de data/docentes.js.
-export default function useDocentes() {
-  const [datos, setDatos] = useState(RESPALDO);
+let pedido = null;
 
-  useEffect(() => {
-    const control = new AbortController();
+// Lee la planilla una sola vez por visita y la comparten la página de Docentes y el buscador.
+// Devuelve null si falla o si el formato no se reconoce; en ese caso se reintenta en la próxima llamada.
+export function cargarDocentes() {
+  if (!pedido) {
     const { id, gid } = PLANILLA_DOCENTES;
-
-    fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`, { signal: control.signal })
+    pedido = fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`)
       .then((respuesta) => {
         if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
         return respuesta.text();
@@ -21,13 +19,29 @@ export default function useDocentes() {
       .then((texto) => {
         const resultado = interpretarPlanillaDocentes(parsearCsv(texto));
         if (!resultado) throw new Error('la planilla no tiene el formato esperado');
-        setDatos({ ...resultado, origen: 'planilla' });
+        return { ...resultado, origen: 'planilla' };
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') console.warn('Docentes: se muestra la copia de respaldo.', error);
+        console.warn('Docentes: se usa la copia de respaldo.', error);
+        pedido = null;
+        return null;
       });
+  }
+  return pedido;
+}
 
-    return () => control.abort();
+// Autoridades y docentes de la planilla. Mientras carga, o si falla, devuelve la copia de respaldo.
+export default function useDocentes() {
+  const [datos, setDatos] = useState(RESPALDO);
+
+  useEffect(() => {
+    let activo = true;
+    cargarDocentes().then((resultado) => {
+      if (activo && resultado) setDatos(resultado);
+    });
+    return () => {
+      activo = false;
+    };
   }, []);
 
   return datos;

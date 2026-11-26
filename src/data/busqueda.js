@@ -58,41 +58,56 @@ const MATERIAS = LISTA_CARRERAS.flatMap((c) =>
   ),
 );
 
-const PERSONAS = [
-  ...AUTORIDADES.flatMap(({ cargo, personas }) =>
-    personas.map((nombre) => ({ titulo: nombre, detalle: cargo, to: RUTAS.docentes })),
-  ),
-  ...CUERPO_DOCENTE.map(({ nombre }) => ({
-    titulo: nombre,
-    detalle: 'Cuerpo docente',
-    to: `${RUTAS.docentes}?buscar=${encodeURIComponent(nombre)}`,
-  })),
-];
-
 const SALIDAS_Y_TALLERES = ACTIVIDADES.map((a) => ({ titulo: a.titulo, detalle: a.descripcion, to: RUTAS.actividades }));
 
 const conTipo = (tipo, lista) => lista.map((item) => ({ ...item, tipo }));
 
-export const INDICE_BUSQUEDA = [
+const preparar = (lista) =>
+  lista.map((item) => ({
+    ...item,
+    clave: item.to ?? item.href,
+    texto: normalizar(`${item.titulo} ${item.detalle ?? ''} ${item.tipo}`),
+  }));
+
+// Todo lo que no cambia: páginas, carreras, documentos, materias y actividades.
+const INDICE_FIJO = preparar([
   ...conTipo('Página', PAGINAS),
   ...conTipo('Carrera', CARRERAS),
   ...conTipo('Enlace', ENLACES_EXTERNOS),
   ...conTipo('Documento', DOCUMENTOS),
   ...conTipo('Materia', MATERIAS),
-  ...conTipo('Persona', PERSONAS),
   ...conTipo('Actividad', SALIDAS_Y_TALLERES),
-].map((item) => ({
-  ...item,
-  clave: item.to ?? item.href,
-  texto: normalizar(`${item.titulo} ${item.detalle ?? ''} ${item.tipo}`),
-}));
+]);
 
-export const SUGERENCIAS = INDICE_BUSQUEDA.filter((item) =>
+// Las personas salen de la planilla de docentes (o de su copia de respaldo).
+const personasPorListado = new WeakMap();
+
+function indiceDePersonas(docentes) {
+  if (!personasPorListado.has(docentes)) {
+    const personas = [
+      ...docentes.autoridades.flatMap(({ cargo, personas: nombres }) =>
+        nombres.map((nombre) => ({ titulo: nombre, detalle: cargo, to: RUTAS.docentes })),
+      ),
+      ...docentes.cuerpoDocente.map(({ nombre }) => ({
+        titulo: nombre,
+        detalle: 'Cuerpo docente',
+        to: `${RUTAS.docentes}?buscar=${encodeURIComponent(nombre)}`,
+      })),
+    ];
+    personasPorListado.set(docentes, preparar(conTipo('Persona', personas)));
+  }
+  return personasPorListado.get(docentes);
+}
+
+const RESPALDO = { autoridades: AUTORIDADES, cuerpoDocente: CUERPO_DOCENTE };
+
+export const SUGERENCIAS = INDICE_FIJO.filter((item) =>
   [RUTAS.regulares, RUTAS.calendario, RUTAS.preingreso, RUTAS.constancias, ENLACES.siuGuarani, ENLACES.aulaVirtual].includes(item.clave),
 );
 
-export function buscar(consulta) {
+// docentes: lo que devuelve la planilla; si todavía no cargó, se usa la copia de respaldo.
+export function buscar(consulta, docentes = RESPALDO) {
   const terminos = normalizar(consulta).split(/\s+/).filter(Boolean);
   if (terminos.length === 0) return SUGERENCIAS;
-  return INDICE_BUSQUEDA.filter((item) => terminos.every((t) => item.texto.includes(t))).slice(0, 30);
+  return [...INDICE_FIJO, ...indiceDePersonas(docentes)].filter((item) => terminos.every((t) => item.texto.includes(t))).slice(0, 30);
 }

@@ -14,6 +14,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 import { useNavigate } from 'react-router-dom';
 import { buscar } from '../data/busqueda.js';
+import { cargarDocentes } from '../hooks/useDocentes.js';
 
 function PanelBusqueda({ onCerrar }) {
   const [consulta, setConsulta] = useState('');
@@ -21,7 +22,19 @@ function PanelBusqueda({ onCerrar }) {
   const lista = useRef(null);
   const entrada = useRef(null);
   const navigate = useNavigate();
-  const resultados = useMemo(() => buscar(consulta), [consulta]);
+  const [docentes, setDocentes] = useState();
+  const resultados = useMemo(() => buscar(consulta, docentes), [consulta, docentes]);
+
+  // Las personas se buscan en la planilla de docentes, la misma que usa la página de Docentes.
+  useEffect(() => {
+    let activo = true;
+    cargarDocentes().then((resultado) => {
+      if (activo && resultado) setDocentes(resultado);
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
 
   // El modal toma el foco al abrirse; se lo pasamos al campo en el cuadro siguiente.
   useEffect(() => {
@@ -126,8 +139,14 @@ export default function Buscador() {
         setAbierto(true);
       }
     };
+    // Otras partes del sitio (por ejemplo, la página 404) pueden abrir el buscador con este evento.
+    const abrirDesdeAfuera = () => setAbierto(true);
     window.addEventListener('keydown', atajo);
-    return () => window.removeEventListener('keydown', atajo);
+    window.addEventListener('ifts:abrir-buscador', abrirDesdeAfuera);
+    return () => {
+      window.removeEventListener('keydown', atajo);
+      window.removeEventListener('ifts:abrir-buscador', abrirDesdeAfuera);
+    };
   }, []);
 
   return (

@@ -1,12 +1,9 @@
 import { Box, Breadcrumbs, Container, Link, Typography } from '@mui/material';
 import { Link as LinkRouter } from 'react-router-dom';
-import useTituloPagina from '../hooks/useTituloPagina.js';
 import { RUTAS } from '../data/sitio.js';
 import { Antetitulo } from './Seccion.jsx';
 
 export default function PageHeader({ titulo, antetitulo, descripcion, miga, children }) {
-  useTituloPagina(titulo);
-
   return (
     <Box
       component="header"

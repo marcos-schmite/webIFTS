@@ -8,7 +8,6 @@ import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import VideoYoutube from '../components/VideoYoutube.jsx';
 import { normalizar } from '../data/busqueda.js';
 import { CARRERAS } from '../data/carreras.js';
-import { materiasDeDocente, PERIODO_HORARIOS } from '../data/horarios.js';
 import { VIDEOS } from '../data/sitio.js';
 import useDocentes from '../hooks/useDocentes.js';
 
@@ -18,8 +17,6 @@ const iniciales = (nombre) => {
 };
 
 function TarjetaDocente({ docente }) {
-  const materias = materiasDeDocente(docente.nombre);
-
   return (
     <Paper component="li" variant="outlined" sx={{ p: 2.25, display: 'flex', gap: 1.75, backgroundImage: 'none' }}>
       <Avatar aria-hidden sx={{ width: 44, height: 44, fontSize: '0.95rem', fontWeight: 700, bgcolor: `${CARRERAS[docente.carreras[0]].color}.main`, color: `${CARRERAS[docente.carreras[0]].color}.contrastText` }}>
@@ -34,11 +31,6 @@ function TarjetaDocente({ docente }) {
             <Chip key={id} size="small" variant="outlined" color={CARRERAS[id].color} label={CARRERAS[id].nombreCorto} />
           ))}
         </Box>
-        {materias.length > 0 && (
-          <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary', lineHeight: 1.45 }}>
-            {materias.join(' · ')}
-          </Typography>
-        )}
       </Box>
     </Paper>
   );
@@ -66,7 +58,7 @@ export default function Docentes() {
     const terminos = normalizar(busqueda).split(/\s+/).filter(Boolean);
     return cuerpoDocente.filter((docente) => {
       if (carrera !== 'todas' && !docente.carreras.includes(carrera)) return false;
-      const texto = normalizar(`${docente.nombre} ${materiasDeDocente(docente.nombre).join(' ')}`);
+      const texto = normalizar(docente.nombre);
       return terminos.every((t) => texto.includes(t.replace(/,/g, '')));
     });
   }, [busqueda, carrera, cuerpoDocente]);
@@ -101,11 +93,11 @@ export default function Docentes() {
         <EncabezadoSeccion
           antetitulo="Cuerpo docente"
           titulo="Docentes por carrera"
-          descripcion={`Buscá por nombre o materia. Las materias listadas corresponden al ${PERIODO_HORARIOS}.`}
+          descripcion="Buscá por nombre o filtrá por carrera."
         />
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 3 }}>
           <TextField
-            label="Buscar docente o materia"
+            label="Buscar docente"
             size="small"
             value={busqueda}
             onChange={(evento) => actualizar('buscar', evento.target.value, '')}

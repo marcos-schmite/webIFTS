@@ -17,7 +17,7 @@ const Egresados = lazy(() => import('./pages/Egresados.jsx'));
 const Preingreso = lazy(() => import('./pages/Preingreso.jsx'));
 const Regulares = lazy(() => import('./pages/Regulares.jsx'));
 
-// Las direcciones limpias necesitan la redirección a index.html de public/_redirects.
+// Las direcciones limpias funcionan porque scripts/seo.mjs genera un HTML por página y el _redirects de Netlify.
 const router = createBrowserRouter([
   {
     path: RUTAS.inicio,

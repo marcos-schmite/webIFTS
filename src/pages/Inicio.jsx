@@ -13,7 +13,6 @@ import { LISTA_CARRERAS } from '../data/carreras.js';
 import { PERIODO_HORARIOS } from '../data/horarios.js';
 import { CICLO_INGRESO, ETAPAS_INGRESO, estadoDeEtapa, formatearFecha, textoFechas } from '../data/ingreso.js';
 import { ARCHIVOS, MESAS_EXAMEN, RUTAS } from '../data/sitio.js';
-import useTituloPagina from '../hooks/useTituloPagina.js';
 
 function textoPreinscripcion() {
   const preinscripcion = ETAPAS_INGRESO[0];
@@ -161,8 +160,6 @@ function ComoIngresar() {
 }
 
 export default function Inicio() {
-  useTituloPagina();
-
   return (
     <>
       <Novedades />

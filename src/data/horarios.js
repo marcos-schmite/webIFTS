@@ -159,18 +159,3 @@ export const DIVISIONES = [
     ],
   },
 ];
-
-// Materias que dicta una persona en el cuatrimestre publicado.
-export function materiasDeDocente(nombre) {
-  const materias = new Set();
-  for (const division of DIVISIONES) {
-    for (const { dias } of division.anios) {
-      for (const clases of dias) {
-        for (const c of clases) {
-          if (c.docente === nombre) materias.add(c.materia);
-        }
-      }
-    }
-  }
-  return [...materias];
-}
