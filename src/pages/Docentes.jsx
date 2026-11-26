@@ -8,9 +8,9 @@ import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import VideoYoutube from '../components/VideoYoutube.jsx';
 import { normalizar } from '../data/busqueda.js';
 import { CARRERAS } from '../data/carreras.js';
-import { AUTORIDADES, CUERPO_DOCENTE } from '../data/docentes.js';
 import { materiasDeDocente, PERIODO_HORARIOS } from '../data/horarios.js';
 import { VIDEOS } from '../data/sitio.js';
+import useDocentes from '../hooks/useDocentes.js';
 
 const iniciales = (nombre) => {
   const [apellido, nombres = ''] = nombre.split(',');
@@ -45,6 +45,7 @@ function TarjetaDocente({ docente }) {
 }
 
 export default function Docentes() {
+  const { autoridades, cuerpoDocente, origen } = useDocentes();
   const [parametros, setParametros] = useSearchParams();
   const busqueda = parametros.get('buscar') ?? '';
   const carrera = parametros.get('carrera') ?? 'todas';
@@ -63,12 +64,12 @@ export default function Docentes() {
 
   const visibles = useMemo(() => {
     const terminos = normalizar(busqueda).split(/\s+/).filter(Boolean);
-    return CUERPO_DOCENTE.filter((docente) => {
+    return cuerpoDocente.filter((docente) => {
       if (carrera !== 'todas' && !docente.carreras.includes(carrera)) return false;
       const texto = normalizar(`${docente.nombre} ${materiasDeDocente(docente.nombre).join(' ')}`);
       return terminos.every((t) => texto.includes(t.replace(/,/g, '')));
     });
-  }, [busqueda, carrera]);
+  }, [busqueda, carrera, cuerpoDocente]);
 
   return (
     <>
@@ -80,8 +81,8 @@ export default function Docentes() {
 
       <Seccion>
         <EncabezadoSeccion antetitulo="Institución" titulo="Autoridades y equipo" />
-        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' } }}>
-          {AUTORIDADES.map(({ cargo, personas }) => (
+        <Box data-origen={origen} sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' } }}>
+          {autoridades.map(({ cargo, personas }) => (
             <Paper key={cargo} variant="outlined" sx={{ p: 2.25, backgroundImage: 'none' }}>
               <Typography variant="overline" component="h3" sx={{ color: 'secondary.main', display: 'block', mb: 0.5 }}>
                 {cargo}

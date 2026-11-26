@@ -40,6 +40,16 @@ Para convertir una imagen a WebP liviano: `ffmpeg -i foto.jpg -vf "scale='min(12
 
 Las fotos de la **Galería** del inicio están en `public/galeria/` y sus descripciones en `src/data/galeria.js`. Son fotos de stock con licencia CC0 o de dominio público.
 
+## Docentes y autoridades
+
+La página **Docentes** lee la [planilla de docentes](https://docs.google.com/spreadsheets/d/15qDfjfh1fJRIILZjlnYw7zpFbQkZ2EUm7bcJ6UJ6aUk/edit) cada vez que alguien la abre: lo que cambies ahí aparece en el sitio sin tocar el código (Google puede tardar unos minutos en publicar el cambio). Para que funcione, la planilla tiene que estar compartida como "Cualquier persona con el enlace puede ver" y mantener este formato:
+
+- **Fila 1:** títulos. La columna que dice "HIGIENE" tiene los docentes de Higiene y Seguridad; la que dice "SISTEMAS", los de Análisis de Sistemas; la otra, las autoridades.
+- **Columna de autoridades:** cada cargo en MAYÚSCULAS y sin coma (por ejemplo, `BEDELES`), seguido de las personas que lo ocupan, una por fila.
+- **Nombres:** como `Apellido, Nombre`. Si el apellido está en mayúsculas, el sitio lo muestra con mayúscula inicial.
+
+Si la planilla no responde, se muestra la copia de respaldo de `src/data/docentes.js`. El buscador del sitio usa esa copia, así que conviene actualizarla de vez en cuando.
+
 ## Cómo sumar fotos de actividades
 
 La página **Actividades** (`/actividades`) muestra las salidas, talleres y proyectos de los estudiantes.
