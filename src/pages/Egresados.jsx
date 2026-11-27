@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Alert, Box, Button, Chip, Paper, Typography } from '@mui/material';
-import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
 import PageHeader from '../components/PageHeader.jsx';
 import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
-import { ARCHIVOS, ENLACES } from '../data/sitio.js';
+import { ENLACES } from '../data/sitio.js';
 
 const MARZO = 2;
 const AGOSTO = 7;
@@ -13,13 +12,41 @@ const AGOSTO = 7;
 const DOCUMENTACION = [
   'Fotocopia actualizada del DNI, de ambos lados (último ejemplar emitido por el Ministerio del Interior).',
   'Libreta de estudiante.',
-  'Solicitud de título completa.',
 ];
 
 function textoRecepcion(mes) {
   if (mes === MARZO || mes === AGOSTO) return { etiqueta: 'Recepción abierta este mes', color: 'primary' };
   const proximo = mes > MARZO && mes < AGOSTO ? 'agosto' : 'marzo';
   return { etiqueta: `Próxima recepción: ${proximo}`, color: 'default' };
+}
+
+function Paso({ numero, titulo, children }) {
+  return (
+    <Box component="li" sx={{ display: 'flex', gap: 2, listStyle: 'none' }}>
+      <Box
+        aria-hidden
+        sx={{
+          width: 36,
+          height: 36,
+          flexShrink: 0,
+          display: 'grid',
+          placeItems: 'center',
+          borderRadius: 1,
+          fontWeight: 800,
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+        }}
+      >
+        {numero}
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="h3" sx={{ mb: 1 }}>
+          {titulo}
+        </Typography>
+        {children}
+      </Box>
+    </Box>
+  );
 }
 
 export default function Egresados() {
@@ -33,23 +60,35 @@ export default function Egresados() {
         antetitulo="Alumnos"
         descripcion="Cómo solicitar tu título y compartir las fotos del acto de colación."
       >
-        <Button variant="contained" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.solicitudTitulo} target="_blank" rel="noopener noreferrer">
-          Descargar solicitud de título
+        <Button variant="contained" endIcon={<OpenInNewIcon />} href={ENLACES.solicitudTitulo} target="_blank" rel="noopener noreferrer">
+          Completar solicitud de título
         </Button>
       </PageHeader>
 
       <Seccion>
         <Box sx={{ display: 'grid', gap: { xs: 4, md: 6 }, alignItems: 'start', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1.5fr) minmax(0, 1fr)' } }}>
           <Box>
-            <EncabezadoSeccion antetitulo="Trámite de título" titulo="Qué presentar en Bedelía" sx={{ mb: 2.5 }} />
-            <Box component="ol" sx={{ m: 0, pl: 3, display: 'grid', gap: 1 }}>
-              {DOCUMENTACION.map((documento) => (
-                <li key={documento}>
-                  <Typography sx={{ lineHeight: 1.55 }}>{documento}</Typography>
-                </li>
-              ))}
+            <EncabezadoSeccion antetitulo="Trámite de título" titulo="Cómo pedir tu título" sx={{ mb: 3 }} />
+            <Box component="ol" sx={{ m: 0, p: 0, display: 'grid', gap: 3 }}>
+              <Paso numero={1} titulo="Completá el formulario de solicitud">
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 1.5 }}>
+                  La solicitud de título se hace en línea, con un formulario.
+                </Typography>
+                <Button variant="outlined" size="small" endIcon={<OpenInNewIcon />} href={ENLACES.solicitudTitulo} target="_blank" rel="noopener noreferrer">
+                  Ir al formulario
+                </Button>
+              </Paso>
+              <Paso numero={2} titulo="Presentá la documentación en Bedelía">
+                <Box component="ul" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 0.75 }}>
+                  {DOCUMENTACION.map((documento) => (
+                    <li key={documento}>
+                      <Typography sx={{ lineHeight: 1.55 }}>{documento}</Typography>
+                    </li>
+                  ))}
+                </Box>
+              </Paso>
             </Box>
-            <Alert severity="warning" variant="outlined" sx={{ mt: 2.5 }}>
+            <Alert severity="warning" variant="outlined" sx={{ mt: 3 }}>
               El trámite se inicia solo con toda la documentación completa.
             </Alert>
           </Box>

@@ -2,7 +2,6 @@
 // Los usa el sitio al navegar (hooks/useSeo.js) y scripts/seo.mjs al compilar, que genera
 // un HTML por página con este contenido para que Google lo lea sin ejecutar JavaScript.
 import { CARRERAS } from './carreras.js';
-import { PERIODO_HORARIOS } from './horarios.js';
 import { CICLO_INGRESO } from './ingreso.js';
 import { CONTACTO, INSTITUTO, MESAS_EXAMEN, RUTAS } from './sitio.js';
 
@@ -56,7 +55,7 @@ export const PAGINAS_SEO = [
     ruta: RUTAS.regulares,
     titulo: 'Horarios de cursada',
     h1: 'Horarios de cursada',
-    descripcion: `Horarios del ${PERIODO_HORARIOS} del IFTS 19, por división y año, para Análisis de Sistemas y para Higiene y Seguridad en el Trabajo.`,
+    descripcion: 'Horarios de cursada del IFTS 19, por división y año, para Análisis de Sistemas y para Higiene y Seguridad en el Trabajo.',
     prioridad: '0.7',
   },
   {
@@ -70,7 +69,7 @@ export const PAGINAS_SEO = [
     ruta: RUTAS.egresados,
     titulo: 'Egresados: trámite de título',
     h1: 'Egresados',
-    descripcion: 'Cómo pedir el título en el IFTS 19: documentación, meses de presentación (marzo y agosto) y tiempos del trámite.',
+    descripcion: 'Cómo pedir el título en el IFTS 19: formulario de solicitud, documentación, meses de presentación (marzo y agosto) y tiempos del trámite.',
     prioridad: '0.5',
   },
   {

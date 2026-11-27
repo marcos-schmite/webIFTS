@@ -10,7 +10,7 @@ import Galeria from '../components/Galeria.jsx';
 import Hero from '../components/Hero.jsx';
 import Seccion, { EncabezadoSeccion } from '../components/Seccion.jsx';
 import { LISTA_CARRERAS } from '../data/carreras.js';
-import { PERIODO_HORARIOS } from '../data/horarios.js';
+import { horariosVigentes, PERIODO_HORARIOS } from '../data/horarios.js';
 import { CICLO_INGRESO, ETAPAS_INGRESO, estadoDeEtapa, formatearFecha, textoFechas } from '../data/ingreso.js';
 import { ARCHIVOS, MESAS_EXAMEN, RUTAS } from '../data/sitio.js';
 
@@ -167,7 +167,7 @@ export default function Inicio() {
       <Hero />
       <Galeria />
       <Carreras />
-      <AvisoHorarios />
+      {horariosVigentes() && <AvisoHorarios />}
       <ComoIngresar />
     </>
   );

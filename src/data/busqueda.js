@@ -1,6 +1,7 @@
 import { ACTIVIDADES } from './actividades.js';
 import { LISTA_CARRERAS } from './carreras.js';
 import { AUTORIDADES, CUERPO_DOCENTE } from './docentes.js';
+import { horariosVigentes } from './horarios.js';
 import { ARCHIVOS, CONSTANCIAS, ENLACES, MESAS_EXAMEN, RUTAS } from './sitio.js';
 
 export const normalizar = (texto) =>
@@ -26,14 +27,14 @@ const ENLACES_EXTERNOS = [
   { titulo: 'SIU (primer ingreso)', detalle: 'Crear usuario y preinscribirse', href: ENLACES.siuPreinscripcion },
   { titulo: 'SIU Guaraní', detalle: 'Autogestión de estudiantes', href: ENLACES.siuGuarani },
   { titulo: 'Aula Virtual', detalle: 'Campus de la Ciudad', href: ENLACES.aulaVirtual },
+  { titulo: 'Solicitud de título (formulario)', detalle: 'Egresados: pedido del título en línea', href: ENLACES.solicitudTitulo },
 ];
 
 const DOCUMENTOS = [
-  { titulo: 'Horarios del cuatrimestre (PDF)', href: ARCHIVOS.horarios },
+  ...(horariosVigentes() ? [{ titulo: 'Horarios del cuatrimestre (PDF)', href: ARCHIVOS.horarios }] : []),
   ...MESAS_EXAMEN.listas.map((m) => ({ titulo: `Mesas de exámenes ${MESAS_EXAMEN.periodo}: ${m.titulo} (PDF)`, href: m.src })),
   ...(ARCHIVOS.fichaIngreso ? [{ titulo: 'Ficha de ingreso (PDF)', href: ARCHIVOS.fichaIngreso }] : []),
   { titulo: 'Guía visual del ingreso (imagen)', href: ARCHIVOS.guiaIngreso },
-  { titulo: 'Solicitud de título (PDF)', href: ARCHIVOS.solicitudTitulo },
   ...LISTA_CARRERAS.flatMap((c) => [
     { titulo: `Plan de estudios nuevo: ${c.nombreCorto} (PDF)`, href: c.planNuevo },
     { titulo: `Plan de estudios de cierre: ${c.nombreCorto} (PDF)`, href: c.planCierre },

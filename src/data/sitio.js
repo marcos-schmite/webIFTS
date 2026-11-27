@@ -34,6 +34,7 @@ export const ENLACES = {
   siuGuarani: 'https://guarani-autogestionagencia.bue.edu.ar/',
   aulaVirtual: 'https://aulasvirtuales.bue.edu.ar/',
   formacionTecnica: 'https://buenosaires.gob.ar/educacion/agencia-de-habilidades-para-el-futuro/formacion-tecnica-superior',
+  solicitudTitulo: 'https://forms.gle/yt6j8ATMi3J7fA6i7',
   fotosColacion:
     'https://docs.google.com/forms/d/e/1FAIpQLScKxCJb1BwS1dZVfdMt0tINNJv6EUtYeBkykGnjNuGL58sVpg/viewform',
 };
@@ -62,7 +63,6 @@ export const ARCHIVOS = {
   // su ruta acá, por ejemplo '/docs/ficha-ingreso-2027.pdf', y aparece el botón de descarga.
   fichaIngreso: null,
   guiaIngreso: '/img/guia-ingreso-2027.webp',
-  solicitudTitulo: '/docs/solicitud-de-titulo.pdf',
 };
 
 // Mesas de exámenes vigentes. Cada turno, copiá los PDF nuevos en public/docs/mesas/

@@ -37,7 +37,7 @@ Todo el contenido está en `src/data/`:
 
 | Qué cambia | Archivo |
 | --- | --- |
-| Horarios de cada cuatrimestre (`PERIODO_HORARIOS` y `DIVISIONES`) | `horarios.js` |
+| Horarios de cada cuatrimestre (`PERIODO_HORARIOS`, `FIN_HORARIOS` y `DIVISIONES`); después de `FIN_HORARIOS` la grilla se oculta sola | `horarios.js` |
 | Fechas del preingreso (los estados se calculan solos) | `ingreso.js` |
 | Autoridades y docentes | `docentes.js` |
 | Plan de estudios y textos de las carreras | `carreras.js` |
@@ -48,7 +48,7 @@ Todos los archivos viven dentro del sitio, en `public/`, así que no dependen de
 | Carpeta | Contenido |
 | --- | --- |
 | `public/img/` | Logo, fotos de las carreras y guía visual del ingreso (WebP) |
-| `public/docs/` | Horarios, planes de estudio, solicitud de título y constancias |
+| `public/docs/` | Horarios, planes de estudio y constancias |
 | `public/docs/mesas/` | Mesas de exámenes del turno vigente |
 | `public/video/` | Video de presentación, comprimido para la web |
 

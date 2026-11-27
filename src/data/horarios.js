@@ -1,6 +1,14 @@
 // Horarios de cursada, transcriptos del PDF oficial del cuatrimestre.
-// Cada cuatrimestre hay que actualizar PERIODO_HORARIOS y DIVISIONES.
+// Cada cuatrimestre hay que actualizar PERIODO_HORARIOS, FIN_HORARIOS y DIVISIONES.
+import { fechaDeHoy } from './ingreso.js';
+
 export const PERIODO_HORARIOS = '2.º cuatrimestre 2026';
+
+// Último día de cursada del período publicado. Desde el día siguiente el sitio deja de
+// mostrar la grilla y avisa que los horarios nuevos todavía no se publicaron.
+export const FIN_HORARIOS = '2026-11-27';
+
+export const horariosVigentes = (hoy = fechaDeHoy()) => hoy <= FIN_HORARIOS;
 
 export const BLOQUES = [
   { inicio: '17:50', fin: '18:30' },
