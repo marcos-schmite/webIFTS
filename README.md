@@ -20,14 +20,16 @@ El sitio se publica en Netlify. La configuración de build está en `netlify.tom
 - Un HTML por página (`docentes.html`, `oferta-academica/analisis-de-sistemas.html`…) con su título, descripción, dirección canónica, datos estructurados (schema.org) y el texto principal, para que Google lo lea sin ejecutar JavaScript.
 - `404.html`, que se sirve con código 404 para las direcciones que no existen.
 - `sitemap.xml` y `robots.txt`.
-- `_redirects`: redirecciones permanentes desde las direcciones del sitio anterior (`/sitio/*.php`) y la regla de cada página.
+- `_redirects`: redirecciones permanentes desde las direcciones del sitio anterior (`/sitio/*.php`) y desde `webifts.netlify.app` al dominio propio, y la regla de cada página.
+
+El nombre que Google muestra arriba de cada resultado sale de `NOMBRE_SITIO` (`IFTS 19`), que se usa en los títulos, en `og:site_name` y en los datos estructurados del inicio. El ícono de los resultados es `public/favicon.ico` (16, 32 y 48 px): Google solo lo usa si mide 48 px o un múltiplo de 48.
 
 Los títulos y descripciones de cada página están en `src/data/seo.js`. Si se agrega una ruta nueva, hay que sumarla ahí; si no, responde como página no encontrada. La dirección pública del sitio la toma de la variable `URL` que define Netlify al compilar.
 
 Para posicionarse, además del sitio en sí, conviene:
 
-1. Apuntar el dominio del instituto a este sitio: las redirecciones 301 trasladan el posicionamiento que ya tienen las direcciones viejas.
-2. Dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
+1. Apuntar el dominio del instituto a este sitio (hecho): las redirecciones 301 trasladan el posicionamiento que ya tienen las direcciones viejas.
+2. Dar de alta el dominio `ifts19.edu.ar` en Google Search Console (se verifica con un registro TXT en el Editor de zona del cPanel), enviar `sitemap.xml` y, en "Inspección de URLs", pedir la indexación del inicio: así Google reemplaza antes el título y el ícono del sitio anterior.
 3. Crear o reclamar el Perfil de Empresa de Google del instituto, con la misma dirección y el mismo teléfono que figuran en el sitio.
 4. Pedir que los enlaces oficiales (Agencia, AMET, redes) apunten a este sitio.
 

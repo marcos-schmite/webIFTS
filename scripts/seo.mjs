@@ -15,7 +15,9 @@ import { AUTORIDADES, CUERPO_DOCENTE } from '../src/data/docentes.js';
 import { CICLO_INGRESO, ETAPAS_INGRESO, textoFechas } from '../src/data/ingreso.js';
 import {
   datosCurso,
+  datosMigas,
   datosOrganizacion,
+  datosSitioWeb,
   NOMBRE_SITIO,
   PAGINAS_SEO,
   REDIRECCIONES_SITIO_ANTERIOR,
@@ -104,6 +106,7 @@ function generarHtml({ titulo, descripcion, contenido, indexar, ruta, datos }) {
   html = reemplazar(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, esc(descripcion));
   html = reemplazar(html, /(<meta\s+property="og:title"\s+content=")[^"]*(")/, esc(titulo));
   html = reemplazar(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, esc(descripcion));
+  html = reemplazar(html, /(<meta\s+property="og:site_name"\s+content=")[^"]*(")/, esc(NOMBRE_SITIO));
   html = reemplazar(html, /(<meta\s+property="og:image"\s+content=")[^"]*(")/, `${BASE}/img/logo-ifts-512.png`);
   html = reemplazar(html, /<div id="root"><\/div>/, `<div id="root">${contenido}</div>`);
 
@@ -126,7 +129,13 @@ const organizacion = datosOrganizacion(BASE);
 const archivosPorRuta = [];
 
 for (const pagina of PAGINAS_SEO) {
-  const datos = [organizacion, ...(pagina.carrera ? [datosCurso(CARRERAS[pagina.carrera], BASE)] : [])];
+  const esInicio = pagina.ruta === RUTAS.inicio;
+  const datos = [
+    organizacion,
+    ...(esInicio ? [datosSitioWeb(BASE)] : []),
+    ...(!esInicio && BASE ? [datosMigas(pagina, BASE)] : []),
+    ...(pagina.carrera ? [datosCurso(CARRERAS[pagina.carrera], BASE)] : []),
+  ];
   const archivo = pagina.ruta === '/' ? 'index.html' : `${pagina.ruta.slice(1)}.html`;
   escribir(
     archivo,
@@ -149,8 +158,14 @@ escribir(
 
 // Netlify: primero las redirecciones del sitio anterior, después cada página a su HTML
 // y, al final, cualquier otra dirección responde con la página 404 y código 404.
+// El subdominio de Netlify (SITE_NAME.netlify.app) redirige al dominio propio, para que Google
+// no lo indexe como una copia del sitio. Las vistas previas de Netlify usan otro subdominio.
+const SUBDOMINIO_NETLIFY = process.env.SITE_NAME ? `https://${process.env.SITE_NAME}.netlify.app` : '';
+const redirigirSubdominio = SUBDOMINIO_NETLIFY && BASE && BASE !== SUBDOMINIO_NETLIFY;
+
 const redirecciones = [
   '# Generado por scripts/seo.mjs al compilar. No editar a mano.',
+  ...(redirigirSubdominio ? [`${SUBDOMINIO_NETLIFY}/*  ${BASE}/:splat  301!`] : []),
   ...REDIRECCIONES_SITIO_ANTERIOR.map(([desde, hacia]) => `${desde}  ${hacia}  301`),
   ...archivosPorRuta.filter(([ruta]) => ruta !== '/').map(([ruta, archivo]) => `${ruta}  /${archivo}  200`),
   '/*  /404.html  404',

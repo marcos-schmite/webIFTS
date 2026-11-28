@@ -5,14 +5,16 @@ import { CARRERAS } from './carreras.js';
 import { CICLO_INGRESO } from './ingreso.js';
 import { CONTACTO, INSTITUTO, MESAS_EXAMEN, RUTAS } from './sitio.js';
 
-export const NOMBRE_SITIO = 'IFTS N.º 19';
+// Nombre del sitio para Google: va al final de cada título, en og:site_name y en los datos
+// estructurados del inicio (datosSitioWeb). Es como lo busca la gente ("ifts 19").
+export const NOMBRE_SITIO = 'IFTS 19';
 
 // Cada página que existe en el sitio. Si se agrega una ruta nueva, hay que sumarla acá:
 // las direcciones que no figuran responden como página no encontrada (404).
 export const PAGINAS_SEO = [
   {
     ruta: RUTAS.inicio,
-    tituloCompleto: 'IFTS N.º 19 · Tecnicaturas superiores gratuitas en CABA',
+    tituloCompleto: 'IFTS 19 · Tecnicaturas superiores gratuitas en CABA',
     h1: INSTITUTO.nombreCompleto,
     descripcion:
       'IFTS 19 de la Ciudad de Buenos Aires: tecnicaturas superiores gratuitas y con título oficial en Análisis de Sistemas y en Higiene y Seguridad en el Trabajo.',
@@ -141,7 +143,7 @@ export function datosOrganizacion(urlBase) {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: INSTITUTO.nombreCompleto,
-    alternateName: ['IFTS 19', 'IFTS N° 19', 'IFTS N.º 19', 'IFTS Nro. 19', 'Instituto de Formación Técnica Superior 19'],
+    alternateName: ['IFTS 19', 'IFTS19', 'IFTS N° 19', 'IFTS N.º 19', 'IFTS Nro. 19', 'Instituto de Formación Técnica Superior 19'],
     ...(urlBase && { url: `${urlBase}/`, logo: `${urlBase}/img/logo-ifts-512.png` }),
     email: CONTACTO.email,
     telephone: '+54 11 2085-7745',
@@ -153,6 +155,38 @@ export function datosOrganizacion(urlBase) {
       addressCountry: 'AR',
     },
     sameAs: [CONTACTO.instagram],
+  };
+}
+
+// Va solo en el inicio. Google lo usa para elegir el nombre del sitio que muestra arriba de
+// cada resultado; tiene que coincidir con el título del inicio y con og:site_name.
+export function datosSitioWeb(urlBase) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: NOMBRE_SITIO,
+    alternateName: ['IFTS N.º 19', 'IFTS19', INSTITUTO.nombreCompleto],
+    ...(urlBase && { url: `${urlBase}/` }),
+    inLanguage: 'es-AR',
+  };
+}
+
+// Las mismas migas que muestra PageHeader: Inicio › (Oferta académica ›) página.
+export function datosMigas(pagina, urlBase) {
+  const pasos = [
+    { nombre: 'Inicio', ruta: RUTAS.inicio },
+    ...(pagina.carrera ? [{ nombre: 'Oferta académica', ruta: RUTAS.oferta }] : []),
+    { nombre: pagina.h1, ruta: pagina.ruta },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: pasos.map((paso, indice) => ({
+      '@type': 'ListItem',
+      position: indice + 1,
+      name: paso.nombre,
+      item: `${urlBase}${paso.ruta}`,
+    })),
   };
 }
 
