@@ -22,7 +22,7 @@ El sitio se publica en Netlify. La configuración de build está en `netlify.tom
 - `sitemap.xml` y `robots.txt`.
 - `_redirects`: redirecciones permanentes desde las direcciones del sitio anterior (`/sitio/*.php`) y desde `webifts.netlify.app` al dominio propio, y la regla de cada página.
 
-El nombre que Google muestra arriba de cada resultado sale de `NOMBRE_SITIO` (`IFTS 19`), que se usa en los títulos, en `og:site_name` y en los datos estructurados del inicio. El ícono de los resultados es `public/favicon.ico` (16, 32 y 48 px): Google solo lo usa si mide 48 px o un múltiplo de 48.
+El nombre que Google muestra arriba de cada resultado sale de `NOMBRE_SITIO` (`IFTS 19`), que se usa en los títulos, en `og:site_name` y en los datos estructurados del inicio. El ícono de la pestaña es `public/favicon.ico`, el "19" original del sitio anterior (32 px). Como Google solo muestra en los resultados íconos de 48 px o múltiplos de 48, también está `public/img/icono-19-192.png`, el mismo ícono ampliado píxel por píxel.
 
 Los títulos y descripciones de cada página están en `src/data/seo.js`. Si se agrega una ruta nueva, hay que sumarla ahí; si no, responde como página no encontrada. La dirección pública del sitio la toma de la variable `URL` que define Netlify al compilar.
 
