@@ -9,11 +9,6 @@ import { ENLACES } from '../data/sitio.js';
 const MARZO = 2;
 const AGOSTO = 7;
 
-const DOCUMENTACION = [
-  'Fotocopia actualizada del DNI, de ambos lados (último ejemplar emitido por el Ministerio del Interior).',
-  'Libreta de estudiante.',
-];
-
 function textoRecepcion(mes) {
   if (mes === MARZO || mes === AGOSTO) return { etiqueta: 'Recepción abierta este mes', color: 'primary' };
   const proximo = mes > MARZO && mes < AGOSTO ? 'agosto' : 'marzo';
@@ -70,26 +65,27 @@ export default function Egresados() {
           <Box>
             <EncabezadoSeccion antetitulo="Trámite de título" titulo="Cómo pedir tu título" sx={{ mb: 3 }} />
             <Box component="ol" sx={{ m: 0, p: 0, display: 'grid', gap: 3 }}>
-              <Paso numero={1} titulo="Completá el formulario de solicitud">
+              <Paso numero={1} titulo="Aprobá la última materia">
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+                  El título se pide recién cuando terminaste de rendir la última materia de la carrera.
+                </Typography>
+              </Paso>
+              <Paso numero={2} titulo="Completá el formulario de solicitud">
                 <Typography sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 1.5 }}>
-                  La solicitud de título se hace en línea, con un formulario.
+                  La solicitud se hace en línea. Poné un correo que revises seguido: ahí vas a recibir el título.
                 </Typography>
                 <Button variant="outlined" size="small" endIcon={<OpenInNewIcon />} href={ENLACES.solicitudTitulo} target="_blank" rel="noopener noreferrer">
                   Ir al formulario
                 </Button>
               </Paso>
-              <Paso numero={2} titulo="Presentá la documentación en Bedelía">
-                <Box component="ul" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 0.75 }}>
-                  {DOCUMENTACION.map((documento) => (
-                    <li key={documento}>
-                      <Typography sx={{ lineHeight: 1.55 }}>{documento}</Typography>
-                    </li>
-                  ))}
-                </Box>
+              <Paso numero={3} titulo="Recibí tu título digital">
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+                  El título se entrega solo en formato digital, no en papel, y se envía al correo que pusiste en el formulario.
+                </Typography>
               </Paso>
             </Box>
             <Alert severity="warning" variant="outlined" sx={{ mt: 3 }}>
-              El trámite se inicia solo con toda la documentación completa.
+              El trámite se inicia solo con el formulario completo.
             </Alert>
           </Box>
 
@@ -105,7 +101,7 @@ export default function Egresados() {
               Cuánto tarda
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
-              Desde el inicio hasta la entrega pasan como mínimo <strong>10 meses</strong>: la GOTYL envía los títulos en blanco y el número de resolución de validez nacional, el instituto los confecciona y luego se elevan al Ministerio de Educación para su legalización.
+              El trámite tarda <strong>como mínimo 3 meses</strong> desde que se inicia. Es un plazo estimado: gran parte de la tramitación está a cargo de otros organismos y no depende del instituto, por lo que puede extenderse.
             </Typography>
           </Paper>
         </Box>

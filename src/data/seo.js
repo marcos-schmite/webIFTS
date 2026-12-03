@@ -71,7 +71,7 @@ export const PAGINAS_SEO = [
     ruta: RUTAS.egresados,
     titulo: 'Egresados: trámite de título',
     h1: 'Egresados',
-    descripcion: 'Cómo pedir el título en el IFTS 19: formulario de solicitud, documentación, meses de presentación (marzo y agosto) y tiempos del trámite.',
+    descripcion: 'Cómo pedir el título en el IFTS 19: cuándo completar el formulario de solicitud, meses de recepción (marzo y agosto), entrega del título digital y tiempos del trámite.',
     prioridad: '0.5',
   },
   {
