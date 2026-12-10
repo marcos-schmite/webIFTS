@@ -63,6 +63,7 @@ const EXTRAS = {
       enlace(ENLACES.legajoDigital, 'Legajo digital (formulario)'),
       enlace(ENLACES.turnero, 'Turnero (formulario)'),
       enlace(ARCHIVOS.fichaInscripcion, 'Ficha de inscripción (PDF): imprimir, completar y firmar'),
+      enlace(ENLACES.cursoPreingreso, 'Curso de preingreso y examen (aula virtual de la Ciudad)'),
     ])}`,
   [RUTAS.docentes]: () =>
     `<h2>Autoridades y equipo</h2>${lista(AUTORIDADES.map((a) => `${esc(a.cargo)}: ${esc(a.personas.join('; '))}`))}` +

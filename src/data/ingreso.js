@@ -24,7 +24,9 @@ export const ETAPAS_INGRESO = [
   {
     id: 'documentacion',
     titulo: 'Entregá tu documentación',
+    // Sin fecha oficial propia: está abierto mientras dure la preinscripción.
     desde: '2026-11-23',
+    hasta: '2027-02-23',
     etiqueta: 'Cuando te llegue el correo del instituto',
     resumen: 'Legajo digital, turnero y carpeta con la ficha de inscripción.',
     detalle:

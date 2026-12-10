@@ -46,7 +46,8 @@ const ACCIONES = {
     { texto: 'Ir al turnero', href: ENLACES.turnero, variante: 'contained' },
     { texto: 'Descargar ficha de inscripción', href: ARCHIVOS.fichaInscripcion, variante: 'outlined', descarga: true },
   ],
-  curso: [{ texto: 'Ir al aula virtual', href: ENLACES.aulaVirtual, variante: 'outlined' }],
+  curso: [{ texto: 'Entrar al curso de preingreso', href: ENLACES.cursoPreingreso, variante: 'contained' }],
+  examen: [{ texto: 'Entrar al aula del examen', href: ENLACES.cursoPreingreso, variante: 'contained' }],
 };
 
 const TENE_EN_CUENTA = [

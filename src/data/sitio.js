@@ -33,6 +33,8 @@ export const ENLACES = {
   siuPreinscripcion: 'https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/DGAHPEF/',
   siuGuarani: 'https://guarani-autogestionagencia.bue.edu.ar/',
   aulaVirtual: 'https://aulasvirtuales.bue.edu.ar/',
+  // Aula del curso de preingreso en el campus de la Ciudad; ahí también se rinde el examen.
+  cursoPreingreso: 'https://aulasvirtuales.bue.edu.ar/course/view.php?id=24280',
   formacionTecnica: 'https://buenosaires.gob.ar/educacion/agencia-de-habilidades-para-el-futuro/formacion-tecnica-superior',
   solicitudTitulo: 'https://forms.gle/yt6j8ATMi3J7fA6i7',
   // Formularios que los ingresantes completan después de preinscribirse.
@@ -140,6 +142,7 @@ export const NAVEGACION = [
     etiqueta: 'SIU y Aula Virtual',
     items: [
       { etiqueta: 'SIU (primer ingreso)', detalle: 'Crear usuario y preinscribirse', href: ENLACES.siuPreinscripcion },
+      { etiqueta: 'Curso de preingreso', detalle: 'Aula virtual del curso y del examen', href: ENLACES.cursoPreingreso },
       { etiqueta: 'SIU Guaraní', detalle: 'Autogestión de estudiantes', href: ENLACES.siuGuarani },
       { etiqueta: 'Aula Virtual', detalle: 'Campus de la Ciudad', href: ENLACES.aulaVirtual },
     ],
