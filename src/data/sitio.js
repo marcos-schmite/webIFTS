@@ -35,6 +35,9 @@ export const ENLACES = {
   aulaVirtual: 'https://aulasvirtuales.bue.edu.ar/',
   formacionTecnica: 'https://buenosaires.gob.ar/educacion/agencia-de-habilidades-para-el-futuro/formacion-tecnica-superior',
   solicitudTitulo: 'https://forms.gle/yt6j8ATMi3J7fA6i7',
+  // Formularios que los ingresantes completan después de preinscribirse.
+  legajoDigital: 'https://forms.gle/XJFCSHYmKzQZzExP8',
+  turnero: 'https://forms.gle/zeZPicyWMV9j92Hd6',
   fotosColacion:
     'https://docs.google.com/forms/d/e/1FAIpQLScKxCJb1BwS1dZVfdMt0tINNJv6EUtYeBkykGnjNuGL58sVpg/viewform',
 };
@@ -59,9 +62,8 @@ export const ARCHIVOS = {
   planCierreAds: '/docs/planes/plan-cierre-ads.pdf',
   planNuevoHys: '/docs/planes/plan-nuevo-hys.pdf',
   planCierreHys: '/docs/planes/plan-cierre-hys.pdf',
-  // La ficha 2027 todavía no se publicó: cuando esté, copiá el PDF en public/docs/ y poné
-  // su ruta acá, por ejemplo '/docs/ficha-ingreso-2027.pdf', y aparece el botón de descarga.
-  fichaIngreso: null,
+  // Ficha que el ingresante imprime, completa, firma y lleva en la carpeta.
+  fichaInscripcion: '/docs/ficha-de-inscripcion.pdf',
   guiaIngreso: '/img/guia-ingreso-2027.webp',
 };
 

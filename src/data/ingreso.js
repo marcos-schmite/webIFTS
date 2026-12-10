@@ -13,6 +13,28 @@ export const ETAPAS_INGRESO = [
     resumen: 'Anotate en el SIU Guaraní y guardá el comprobante.',
     detalle:
       'Entrá al SIU Guaraní, completá tus datos, adjuntá la documentación y elegí el IFTS 19 y la carrera que querés estudiar. Al terminar, guardá el comprobante.',
+    // Si un paso tiene "pasos", la página de Ingreso los muestra en lista en lugar del detalle.
+    pasos: [
+      'Entrá al SIU Guaraní: creá tu usuario o ingresá con el que ya tenés.',
+      'Completá tus datos y adjuntá la documentación.',
+      'Elegí el IFTS 19 y la carrera que querés estudiar.',
+      'Al terminar, descargá y guardá el comprobante.',
+    ],
+  },
+  {
+    id: 'documentacion',
+    titulo: 'Entregá tu documentación',
+    desde: '2026-11-23',
+    etiqueta: 'Cuando te llegue el correo',
+    resumen: 'Legajo digital, turno y carpeta con la ficha de inscripción.',
+    detalle:
+      'Después de preinscribirte te llega un correo con dos formularios para completar, el legajo digital y el turnero, y la carpeta que tenés que llevar al instituto el día de tu turno.',
+    pasos: [
+      'Esperá el correo que te llega después de preinscribirte.',
+      'Completá el legajo digital.',
+      'Sacá un turno en el turnero.',
+      'El día de tu turno, llevá al instituto una carpeta de tres solapas con la ficha de inscripción impresa, completa y firmada, dos fotos 4 × 4 cm y fotocopias del DNI y del título secundario.',
+    ],
   },
   {
     id: 'curso',
@@ -32,7 +54,7 @@ export const ETAPAS_INGRESO = [
     hasta: '2027-03-03',
     resumen: 'Obligatorio y presencial, en el instituto.',
     detalle:
-      'Se rinde en el instituto, dura 90 minutos y hay un solo intento. Consultá con el IFTS 19 los detalles de tu convocatoria.',
+      'Se rinde en el instituto, dura 90 minutos y hay un solo intento. La fecha y el horario te llegan por correo.',
   },
   {
     id: 'vacante',
@@ -40,7 +62,7 @@ export const ETAPAS_INGRESO = [
     desde: '2027-03-08',
     resumen: 'Por orden de mérito, según puntaje y vacantes.',
     detalle:
-      'El ingreso es por orden de mérito, según el puntaje obtenido y las vacantes disponibles. Si te asignan una vacante, el instituto te avisa cuándo presentar la documentación.',
+      'El ingreso es por orden de mérito, según el puntaje obtenido y las vacantes disponibles. Si te asignan una vacante, el instituto te indica los pasos para confirmarla.',
   },
   {
     id: 'clases',

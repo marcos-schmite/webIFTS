@@ -13,7 +13,7 @@ export const normalizar = (texto) =>
 const PAGINAS = [
   { titulo: 'Inicio', to: RUTAS.inicio },
   { titulo: 'Características de las carreras', detalle: 'Modalidad, días, horario y requisitos', to: RUTAS.oferta },
-  { titulo: 'Ingreso y preinscripción', detalle: 'Fechas, pasos, documentación, examen y preguntas frecuentes', to: RUTAS.preingreso },
+  { titulo: 'Ingreso y preinscripción', detalle: 'Fechas, pasos, legajo digital, turnero, documentación, examen y preguntas frecuentes', to: RUTAS.preingreso },
   { titulo: 'Horarios de cursada', detalle: 'Alumnos regulares, por división y año', to: RUTAS.regulares },
   { titulo: 'Egresados', detalle: 'Trámite de título y acto de colación', to: RUTAS.egresados },
   { titulo: 'Calendario académico', detalle: 'Mesas de exámenes, finales', to: RUTAS.calendario },
@@ -27,13 +27,15 @@ const ENLACES_EXTERNOS = [
   { titulo: 'SIU (primer ingreso)', detalle: 'Crear usuario y preinscribirse', href: ENLACES.siuPreinscripcion },
   { titulo: 'SIU Guaraní', detalle: 'Autogestión de estudiantes', href: ENLACES.siuGuarani },
   { titulo: 'Aula Virtual', detalle: 'Campus de la Ciudad', href: ENLACES.aulaVirtual },
+  { titulo: 'Legajo digital (formulario)', detalle: 'Ingresantes: completar después de preinscribirse', href: ENLACES.legajoDigital },
+  { titulo: 'Turnero (formulario)', detalle: 'Ingresantes: turno para entregar la carpeta', href: ENLACES.turnero },
   { titulo: 'Solicitud de título (formulario)', detalle: 'Egresados: pedido del título en línea', href: ENLACES.solicitudTitulo },
 ];
 
 const DOCUMENTOS = [
   ...(horariosVigentes() ? [{ titulo: 'Horarios del cuatrimestre (PDF)', href: ARCHIVOS.horarios }] : []),
   ...MESAS_EXAMEN.listas.map((m) => ({ titulo: `Mesas de exámenes ${MESAS_EXAMEN.periodo}: ${m.titulo} (PDF)`, href: m.src })),
-  ...(ARCHIVOS.fichaIngreso ? [{ titulo: 'Ficha de ingreso (PDF)', href: ARCHIVOS.fichaIngreso }] : []),
+  { titulo: 'Ficha de inscripción (PDF)', detalle: 'Ingresantes: imprimir, completar y firmar', href: ARCHIVOS.fichaInscripcion },
   { titulo: 'Guía visual del ingreso (imagen)', href: ARCHIVOS.guiaIngreso },
   ...LISTA_CARRERAS.flatMap((c) => [
     { titulo: `Plan de estudios nuevo: ${c.nombreCorto} (PDF)`, href: c.planNuevo },

@@ -38,12 +38,29 @@ const DOCUMENTACION_SIU = [
   'Datos personales y un correo electrónico que revises seguido.',
 ];
 
-const DOCUMENTACION_INSTITUTO = [
-  'Ficha de ingreso del instituto.',
-  'Carpeta de tres solapas.',
-  'Foto carnet 4 × 4.',
+// Botones que aparecen al abrir cada paso del camino de ingreso (por id de ETAPAS_INGRESO).
+const ACCIONES = {
+  preinscripcion: [{ texto: 'Ir al SIU Guaraní', href: ENLACES.siuPreinscripcion, variante: 'contained' }],
+  documentacion: [
+    { texto: 'Completar legajo digital', href: ENLACES.legajoDigital, variante: 'contained' },
+    { texto: 'Ir al turnero', href: ENLACES.turnero, variante: 'contained' },
+    { texto: 'Descargar ficha de inscripción', href: ARCHIVOS.fichaInscripcion, variante: 'outlined', descarga: true },
+  ],
+  curso: [{ texto: 'Ir al aula virtual', href: ENLACES.aulaVirtual, variante: 'outlined' }],
+};
+
+const TENE_EN_CUENTA = [
+  'Solo podés preinscribirte en una carrera.',
+  'Revisá el horario y la modalidad antes de terminar.',
+  'Si te preinscribiste en otro cuatrimestre y no cursaste, tenés que anular esa preinscripción antes de hacer una nueva.',
+];
+
+// Lo que va en la carpeta de tres solapas (página 2 de la ficha de inscripción).
+const CARPETA = [
+  'La ficha de inscripción impresa, completa con letra clara y firmada.',
+  'Dos fotos 4 × 4 cm.',
   'Fotocopia del DNI.',
-  'Fotocopia del título analítico.',
+  'Fotocopia del título secundario.',
 ];
 
 const PREGUNTAS = [
@@ -83,57 +100,116 @@ function ListaSimple({ items }) {
   );
 }
 
+// Cada paso es un acordeón: cerrado muestra el número, el título y el estado; abierto, las
+// fechas, qué hay que hacer y los botones del paso.
 function PasoIngreso({ etapa, numero, hoy }) {
   const estado = ESTADOS[estadoDeEtapa(etapa, hoy)];
+  const abierta = estado?.etiqueta === 'Abierta ahora';
+  const acciones = ACCIONES[etapa.id] ?? [];
 
   return (
-    <Paper
-      component="li"
-      variant="outlined"
-      sx={{
-        p: { xs: 2, sm: 2.5, md: 3 },
-        display: 'grid',
-        gridTemplateColumns: 'auto minmax(0, 1fr)',
-        columnGap: { xs: 1.5, sm: 2 },
-        rowGap: 1,
-        alignItems: 'center',
-        backgroundImage: 'none',
-      }}
-    >
-      <Box
-        aria-hidden
-        sx={{
-          width: { xs: 34, sm: 40 },
-          height: { xs: 34, sm: 40 },
-          alignSelf: 'start',
-          flexShrink: 0,
-          display: 'grid',
-          placeItems: 'center',
-          borderRadius: 1,
-          fontWeight: 800,
-          fontSize: '1.1rem',
-          bgcolor: estado?.etiqueta === 'Abierta ahora' ? 'primary.main' : 'action.selected',
-          color: estado?.etiqueta === 'Abierta ahora' ? 'primary.contrastText' : 'text.primary',
-        }}
-      >
-        {numero}
-      </Box>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, minWidth: 0 }}>
+    <Box component="li">
+      <Accordion variant="outlined" disableGutters sx={{ borderRadius: 1, backgroundImage: 'none', '&::before': { display: 'none' } }}>
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          sx={{ px: { xs: 2, sm: 2.5, md: 3 }, py: { xs: 1, sm: 1.5 }, '& .MuiAccordionSummary-content': { my: 0.5, minWidth: 0 } }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2 }, minWidth: 0, flexGrow: 1 }}>
+            <Box
+              aria-hidden
+              sx={{
+                width: { xs: 34, sm: 40 },
+                height: { xs: 34, sm: 40 },
+                flexShrink: 0,
+                display: 'grid',
+                placeItems: 'center',
+                borderRadius: 1,
+                fontWeight: 800,
+                fontSize: '1.1rem',
+                bgcolor: abierta ? 'primary.main' : 'action.selected',
+                color: abierta ? 'primary.contrastText' : 'text.primary',
+              }}
+            >
+              {numero}
+            </Box>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, minWidth: 0, flexGrow: 1, mr: 1 }}>
+              <Typography variant="h3" component="h3">
+                {etapa.titulo}
+              </Typography>
+              {etapa.nota && <Chip size="small" label={etapa.nota} variant="outlined" color="secondary" />}
+              {estado && <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} sx={{ ml: { sm: 'auto' } }} />}
+            </Box>
+          </Box>
+        </AccordionSummary>
+        {/* En el celular el texto usa todo el ancho; desde tablet queda alineado con el título. */}
+        <AccordionDetails sx={{ pt: 0, pb: { xs: 2.5, md: 3 }, pr: { xs: 2, sm: 2.5, md: 3 }, pl: { xs: 2, sm: 9, md: 9.5 } }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+            {textoFechas(etapa)}
+          </Typography>
+          {etapa.pasos ? (
+            <Box component="ol" sx={{ m: 0, pl: 2.5, display: 'grid', gap: 0.75, maxWidth: '80ch' }}>
+              {etapa.pasos.map((paso) => (
+                <li key={paso}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+                    {paso}
+                  </Typography>
+                </li>
+              ))}
+            </Box>
+          ) : (
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65, maxWidth: '80ch' }}>
+              {etapa.detalle}
+            </Typography>
+          )}
+          {acciones.length > 0 && (
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: 2 }}>
+              {acciones.map((accion) => (
+                <Button
+                  key={accion.texto}
+                  size="small"
+                  variant={accion.variante}
+                  href={accion.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  startIcon={accion.descarga ? <DownloadOutlinedIcon /> : undefined}
+                  endIcon={accion.descarga ? undefined : <OpenInNewIcon />}
+                >
+                  {accion.texto}
+                </Button>
+              ))}
+            </Box>
+          )}
+        </AccordionDetails>
+      </Accordion>
+    </Box>
+  );
+}
+
+function TarjetaPaso({ numero, titulo, children }) {
+  return (
+    <Paper component="li" variant="outlined" sx={{ p: 3, display: 'flex', flexDirection: 'column', gap: 1.5, backgroundImage: 'none' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Box
+          aria-hidden
+          sx={{
+            width: 34,
+            height: 34,
+            flexShrink: 0,
+            display: 'grid',
+            placeItems: 'center',
+            borderRadius: 1,
+            fontWeight: 800,
+            bgcolor: 'primary.main',
+            color: 'primary.contrastText',
+          }}
+        >
+          {numero}
+        </Box>
         <Typography variant="h3" component="h3">
-          {etapa.titulo}
-        </Typography>
-        {etapa.nota && <Chip size="small" label={etapa.nota} variant="outlined" color="secondary" />}
-        {estado && <Chip size="small" label={estado.etiqueta} color={estado.color} variant={estado.variante} sx={{ ml: { sm: 'auto' } }} />}
-      </Box>
-      {/* En el celular el texto usa todo el ancho de la tarjeta, debajo del número. */}
-      <Box sx={{ gridColumn: { xs: '1 / -1', sm: '2' }, minWidth: 0 }}>
-        <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.75 }}>
-          {textoFechas(etapa)}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65, maxWidth: '80ch' }}>
-          {etapa.detalle}
+          {titulo}
         </Typography>
       </Box>
+      {children}
     </Paper>
   );
 }
@@ -198,7 +274,7 @@ export default function Preingreso() {
         <EncabezadoSeccion
           antetitulo="Paso a paso"
           titulo={`Tu camino para ingresar en ${CICLO_INGRESO}`}
-          descripcion="Cinco pasos, con las fechas importantes."
+          descripcion="Abrí cada paso para ver las fechas y qué tenés que hacer."
         />
         <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2 }}>
           {ETAPAS_INGRESO.map((etapa, i) => (
@@ -240,23 +316,10 @@ export default function Preingreso() {
             </Button>
           </Paper>
         </Box>
-        <Box sx={{ mt: 2.5 }}>
-          <ListaSimple
-            items={[
-              'Solo podés preinscribirte en una carrera.',
-              'Revisá el horario y la modalidad antes de terminar.',
-              'Si te preinscribiste en otro cuatrimestre y no cursaste, tenés que anular esa preinscripción antes de hacer una nueva.',
-            ]}
-          />
-        </Box>
-      </Seccion>
-
-      <Seccion alterna>
-        <EncabezadoSeccion antetitulo="Requisitos" titulo="Documentación que vas a necesitar" />
-        <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+        <Box sx={{ mt: 2.5, display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           <Paper variant="outlined" sx={{ p: 3, backgroundImage: 'none' }}>
             <Typography variant="h3" sx={{ mb: 1.5 }}>
-              Para la preinscripción en el SIU Guaraní
+              Qué necesitás tener a mano
             </Typography>
             <ListaSimple items={DOCUMENTACION_SIU} />
             <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
@@ -266,23 +329,52 @@ export default function Preingreso() {
           </Paper>
           <Paper variant="outlined" sx={{ p: 3, backgroundImage: 'none' }}>
             <Typography variant="h3" sx={{ mb: 1.5 }}>
-              Para entregar en el IFTS 19
+              Tené en cuenta
             </Typography>
-            <ListaSimple items={DOCUMENTACION_INSTITUTO} />
-            <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
-              El instituto te avisa cuándo presentar la documentación para validar la vacante.
-            </Typography>
-            {ARCHIVOS.fichaIngreso ? (
-              <Button variant="outlined" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.fichaIngreso} target="_blank" rel="noopener noreferrer" sx={{ mt: 2 }}>
-                Descargar ficha de ingreso {CICLO_INGRESO}
-              </Button>
-            ) : (
-              <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
-                La ficha de ingreso {CICLO_INGRESO} va a estar disponible acá cuando se publique.
-              </Typography>
-            )}
+            <ListaSimple items={TENE_EN_CUENTA} />
           </Paper>
         </Box>
+      </Seccion>
+
+      <Seccion alterna id="despues" sx={{ scrollMarginTop: 72 }}>
+        <EncabezadoSeccion
+          antetitulo="Después de preinscribirte"
+          titulo="Legajo, turno y carpeta"
+          descripcion="Cuando te preinscribís, el Gobierno de la Ciudad te da de alta en el aula virtual y te llega un correo con estos tres pasos."
+        />
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' } }}>
+          <TarjetaPaso numero={1} titulo="Completá el legajo digital">
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
+              Cargá tus datos en el formulario del legajo digital.
+            </Typography>
+            <Button variant="contained" endIcon={<OpenInNewIcon />} href={ENLACES.legajoDigital} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
+              Completar legajo digital
+            </Button>
+          </TarjetaPaso>
+          <TarjetaPaso numero={2} titulo="Sacá un turno">
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
+              En el turnero elegí el día y el horario para llevar tu carpeta al instituto.
+            </Typography>
+            <Button variant="contained" endIcon={<OpenInNewIcon />} href={ENLACES.turnero} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
+              Ir al turnero
+            </Button>
+          </TarjetaPaso>
+          <TarjetaPaso numero={3} titulo="Llevá tu carpeta">
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
+              El día de tu turno, entregá en el instituto una carpeta de tres solapas con:
+            </Typography>
+            <Box sx={{ flexGrow: 1 }}>
+              <ListaSimple items={CARPETA} />
+            </Box>
+            <Button variant="outlined" startIcon={<DownloadOutlinedIcon />} href={ARCHIVOS.fichaInscripcion} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
+              Descargar ficha de inscripción
+            </Button>
+          </TarjetaPaso>
+        </Box>
+        <Alert severity="info" variant="outlined" sx={{ mt: 3 }}>
+          ¿No te llegó el correo? Revisá la carpeta de correo no deseado o escribí a{' '}
+          <Link href={`mailto:${CONTACTO.emailInscripciones}`}>{CONTACTO.emailInscripciones}</Link>.
+        </Alert>
       </Seccion>
 
       <Seccion>

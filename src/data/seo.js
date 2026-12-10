@@ -50,7 +50,7 @@ export const PAGINAS_SEO = [
     ruta: RUTAS.preingreso,
     titulo: `Ingreso ${CICLO_INGRESO}: preinscripción`,
     h1: `Ingreso ${CICLO_INGRESO}`,
-    descripcion: `Cómo ingresar al IFTS 19 en ${CICLO_INGRESO}: fechas de preinscripción en el SIU Guaraní, curso de preingreso, examen, documentación y preguntas frecuentes.`,
+    descripcion: `Cómo ingresar al IFTS 19 en ${CICLO_INGRESO}: preinscripción en el SIU Guaraní, legajo digital, turnero, ficha de inscripción, curso de preingreso, examen y preguntas frecuentes.`,
     prioridad: '0.9',
   },
   {

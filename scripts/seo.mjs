@@ -24,7 +24,7 @@ import {
   SEO_404,
   tituloDocumento,
 } from '../src/data/seo.js';
-import { CONTACTO, INSTITUTO, RUTAS } from '../src/data/sitio.js';
+import { ARCHIVOS, CONTACTO, ENLACES, INSTITUTO, RUTAS } from '../src/data/sitio.js';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const BASE = (process.env.URL || process.env.SITIO_URL || '').replace(/\/+$/, '');
@@ -58,7 +58,12 @@ const EXTRAS = {
   [RUTAS.sistemas]: () => contenidoCarrera(CARRERAS.sistemas),
   [RUTAS.higiene]: () => contenidoCarrera(CARRERAS.higiene),
   [RUTAS.preingreso]: () =>
-    `<ol>${ETAPAS_INGRESO.map((e) => `<li><strong>${esc(e.titulo)}</strong> (${esc(textoFechas(e))}). ${esc(e.detalle)}</li>`).join('')}</ol>`,
+    `<ol>${ETAPAS_INGRESO.map((e) => `<li><strong>${esc(e.titulo)}</strong> (${esc(textoFechas(e))}). ${esc(e.detalle)}</li>`).join('')}</ol>` +
+    `<h2>Después de preinscribirte</h2>${lista([
+      enlace(ENLACES.legajoDigital, 'Legajo digital (formulario)'),
+      enlace(ENLACES.turnero, 'Turnero para entregar la carpeta (formulario)'),
+      enlace(ARCHIVOS.fichaInscripcion, 'Ficha de inscripción (PDF): imprimir, completar y firmar'),
+    ])}`,
   [RUTAS.docentes]: () =>
     `<h2>Autoridades y equipo</h2>${lista(AUTORIDADES.map((a) => `${esc(a.cargo)}: ${esc(a.personas.join('; '))}`))}` +
     `<h2>Cuerpo docente</h2>${lista(CUERPO_DOCENTE.map((d) => `${esc(d.nombre)} (${d.carreras.map((id) => esc(CARRERAS[id].nombreCorto)).join(' y ')})`))}`,
