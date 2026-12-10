@@ -25,15 +25,15 @@ export const ETAPAS_INGRESO = [
     id: 'documentacion',
     titulo: 'Entregá tu documentación',
     desde: '2026-11-23',
-    etiqueta: 'Cuando te llegue el correo',
-    resumen: 'Legajo digital, turno y carpeta con la ficha de inscripción.',
+    etiqueta: 'Cuando te llegue el correo del instituto',
+    resumen: 'Legajo digital, turnero y carpeta con la ficha de inscripción.',
     detalle:
-      'Después de preinscribirte te llega un correo con dos formularios para completar, el legajo digital y el turnero, y la carpeta que tenés que llevar al instituto el día de tu turno.',
+      'Después de preinscribirte, el instituto te manda un correo con dos formularios para completar, el legajo digital y el turnero, y la carpeta que tenés que llevar al instituto.',
     pasos: [
-      'Esperá el correo que te llega después de preinscribirte.',
+      'Esperá el correo del instituto, que te llega después de preinscribirte.',
       'Completá el legajo digital.',
-      'Sacá un turno en el turnero.',
-      'El día de tu turno, llevá al instituto una carpeta de tres solapas con la ficha de inscripción impresa, completa y firmada, dos fotos 4 × 4 cm y fotocopias del DNI y del título secundario.',
+      'Completá el turnero.',
+      'Llevá al instituto una carpeta de tres solapas con la ficha de inscripción impresa, completa y firmada, dos fotos 4 × 4 cm y fotocopias del DNI y del título secundario.',
     ],
   },
   {

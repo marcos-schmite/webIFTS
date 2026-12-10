@@ -61,7 +61,7 @@ const EXTRAS = {
     `<ol>${ETAPAS_INGRESO.map((e) => `<li><strong>${esc(e.titulo)}</strong> (${esc(textoFechas(e))}). ${esc(e.detalle)}</li>`).join('')}</ol>` +
     `<h2>Después de preinscribirte</h2>${lista([
       enlace(ENLACES.legajoDigital, 'Legajo digital (formulario)'),
-      enlace(ENLACES.turnero, 'Turnero para entregar la carpeta (formulario)'),
+      enlace(ENLACES.turnero, 'Turnero (formulario)'),
       enlace(ARCHIVOS.fichaInscripcion, 'Ficha de inscripción (PDF): imprimir, completar y firmar'),
     ])}`,
   [RUTAS.docentes]: () =>

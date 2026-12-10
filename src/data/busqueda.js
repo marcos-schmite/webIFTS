@@ -28,7 +28,7 @@ const ENLACES_EXTERNOS = [
   { titulo: 'SIU Guaraní', detalle: 'Autogestión de estudiantes', href: ENLACES.siuGuarani },
   { titulo: 'Aula Virtual', detalle: 'Campus de la Ciudad', href: ENLACES.aulaVirtual },
   { titulo: 'Legajo digital (formulario)', detalle: 'Ingresantes: completar después de preinscribirse', href: ENLACES.legajoDigital },
-  { titulo: 'Turnero (formulario)', detalle: 'Ingresantes: turno para entregar la carpeta', href: ENLACES.turnero },
+  { titulo: 'Turnero (formulario)', detalle: 'Ingresantes: completar después de preinscribirse', href: ENLACES.turnero },
   { titulo: 'Solicitud de título (formulario)', detalle: 'Egresados: pedido del título en línea', href: ENLACES.solicitudTitulo },
 ];
 

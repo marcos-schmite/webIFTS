@@ -339,8 +339,8 @@ export default function Preingreso() {
       <Seccion alterna id="despues" sx={{ scrollMarginTop: 72 }}>
         <EncabezadoSeccion
           antetitulo="Después de preinscribirte"
-          titulo="Legajo, turno y carpeta"
-          descripcion="Cuando te preinscribís, el Gobierno de la Ciudad te da de alta en el aula virtual y te llega un correo con estos tres pasos."
+          titulo="Legajo, turnero y carpeta"
+          descripcion="Cuando te preinscribís, el Gobierno de la Ciudad te da de alta en el aula virtual y el instituto te manda un correo con estos tres pasos."
         />
         <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' } }}>
           <TarjetaPaso numero={1} titulo="Completá el legajo digital">
@@ -351,9 +351,9 @@ export default function Preingreso() {
               Completar legajo digital
             </Button>
           </TarjetaPaso>
-          <TarjetaPaso numero={2} titulo="Sacá un turno">
+          <TarjetaPaso numero={2} titulo="Completá el turnero">
             <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
-              En el turnero elegí el día y el horario para llevar tu carpeta al instituto.
+              Completá también el formulario del turnero.
             </Typography>
             <Button variant="contained" endIcon={<OpenInNewIcon />} href={ENLACES.turnero} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start' }}>
               Ir al turnero
@@ -361,7 +361,7 @@ export default function Preingreso() {
           </TarjetaPaso>
           <TarjetaPaso numero={3} titulo="Llevá tu carpeta">
             <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
-              El día de tu turno, entregá en el instituto una carpeta de tres solapas con:
+              Llevá al instituto una carpeta de tres solapas con:
             </Typography>
             <Box sx={{ flexGrow: 1 }}>
               <ListaSimple items={CARPETA} />
